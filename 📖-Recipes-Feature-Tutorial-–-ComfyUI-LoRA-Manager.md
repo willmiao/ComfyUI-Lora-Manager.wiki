@@ -82,7 +82,7 @@ You can also save custom recipes directly from your workflow.
 
 ### 🔁 Reconnect Deleted LoRAs
 - If a LoRA used in a recipe was deleted, it will appear as **deleted**.
-- Click the **"deleted"** badge to reconnect it (after re-downloading).
+- Click the **"deleted"** badge to reconnect it.
 
 ![Reconnect deleted loras](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-reconnect-deleted.png)
 
