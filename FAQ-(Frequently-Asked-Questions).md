@@ -9,13 +9,16 @@
 
 Make sure your API key is entered correctly in the settings, and check the model's access status on CivitAI.
 
-### Q: I'm getting a "Failed to download image from URL" error when trying to import a recipe from a URL. Why?
+~~### Q: I'm getting a "Failed to download image from URL" error when trying to import a recipe from a URL. Why?~~
 
-**A:** This is most likely because the image is marked as NSFW (R or R+) on CivitAI. Currently, NSFW images cannot be imported via URL because CivitAI requires user login to access them.
+~~**A:** This is most likely because the image is marked as NSFW (R or R+) on CivitAI. Currently, NSFW images cannot be imported via URL because CivitAI requires user login to access them.~~
 
-Since the recipe import relies on parsing the webpage's source code—not the API—the CivitAI API key won’t work in this case. Accessing NSFW images requires a logged-in user session, and LoRA Manager doesn’t have access to your browser’s login cookies.
+~~Since the recipe import relies on parsing the webpage's source code—not the API—the CivitAI API key won’t work in this case. Accessing NSFW images requires a logged-in user session, and LoRA Manager doesn’t have access to your browser’s login cookies.~~
 
-To work around this, you can manually download the image and use the image upload option to import the recipe.
+~~To work around this, you can manually download the image and use the image upload option to import the recipe.~~
+### Update:
+
+From this [commit](https://github.com/willmiao/ComfyUI-Lora-Manager/commit/2d39b848066f263be74b18c276b8f368bde57913) on, LoRA Manager prioritize the Civitai Images API for fetching image and generation metadata. With this change, images—NSFW or not—can now be imported via URL.
 
 ### Q: Can I connect a string to the input widget of the LoRA Loader node?
 
