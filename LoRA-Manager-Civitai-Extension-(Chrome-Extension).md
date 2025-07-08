@@ -6,7 +6,7 @@ The **LoRA Manager Civitai Extension** is a Chrome extension designed to work se
 ✅ Download new models with a single click  
 ✅ Manage downloads efficiently with queue and parallel download support
 
-![https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png](Civitai Models page)  
+![Civitai Models page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png)  
 
 ---
 
@@ -90,6 +90,8 @@ When switching to a specific version by clicking a version button:
   - Download via **Original Download** (browser download)  
 
 You can check **Remember my choice** to set your preferred default. You can change this setting anytime in the extension's settings.
+
+![Civitai Model Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
 
 ---
 
