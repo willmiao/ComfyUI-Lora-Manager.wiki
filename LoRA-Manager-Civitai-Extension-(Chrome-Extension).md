@@ -1,0 +1,133 @@
+## Overview
+
+The **LoRA Manager Civitai Extension** is a Chrome extension designed to work seamlessly with [LoRA Manager](https://github.com/your-lora-manager-link) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
+
+✅ Instantly see which models are already present in your local library  
+✅ Download new models with a single click  
+✅ Manage downloads efficiently with queue and parallel download support  
+
+---
+
+## Why Supporters Only?
+
+I've personally found this tool incredibly useful and I'd love to share it with everyone. However, to help ensure the sustainable development of LoRA Manager, this extension is currently available to **Patreon/Ko-fi monthly supporters only**.
+
+LoRA Manager itself is completely free and open-source. I've invested a tremendous amount of time building it, with many more features planned. I genuinely want to keep improving LoRA Manager and contribute to the Stable Diffusion community. But without enough support, it's hard to keep this going.
+
+Your support helps make all of this possible — thank you! ❤️
+
+---
+
+## Installation
+
+### Supported Browsers & Installation Methods
+
+| Browser        | Installation Method                         |
+|----------------|---------------------------------------------|
+| **Google Chrome** | [Chrome Web Store link (pending approval)](#) |
+| **Microsoft Edge** | Install via Chrome Web Store (compatible) |
+| **Brave Browser** | Install via Chrome Web Store (compatible) |
+| **Opera** | Install via Chrome Web Store (compatible) |
+
+The extension has already been submitted to the Chrome Web Store and is currently pending review.
+
+---
+
+## Getting Started
+
+### LoRA Manager Backend Setup
+
+To let the extension work correctly, **LoRA Manager backend must have CORS headers enabled**.
+
+- **Standalone Mode**:  
+  CORS headers are enabled by default. No extra steps required.
+
+- **ComfyUI Mode**:  
+  - **Web Version**:  
+    Add `--enable-cors-header` to your startup command, e.g.:  
+    ```bash
+    python main.py --enable-cors-header
+    ```
+  - **Desktop Version**:  
+    Go to `Settings > Server-Config > Network`  
+    In **Enable CORS header**, input:  
+    ```
+    *
+    ```  
+    Save the settings and restart ComfyUI.
+
+---
+
+## How to Use
+
+After installing the extension, you'll automatically get a **14-day trial**.
+
+When the extension is correctly installed and your license is valid:
+
+- Open **Civitai**, and you'll see visual indicators added by the extension on model cards, showing:
+  - ✅ Models already present in your local library  
+  - ⬇️ A download button for models not in your library  
+
+Clicking the download button adds the corresponding model version to the download queue, waiting to be downloaded. You can set up to **5 models to download simultaneously**.
+
+### Visual Indicators Appear On:
+
+- **Home Page** — Featured models  
+- **Models Page**  
+- **Creator Profiles** — If the creator has set their models to be visible  
+- **Recommended Resources** — On individual model pages  
+
+### Version Buttons on Model Pages
+
+On a specific model page, visual indicators also appear on version buttons, showing which versions are already in your local library.
+
+When switching to a specific version by clicking a version button:
+
+- Clicking the download button will open a dropdown:
+  - Download via **LoRA Manager**  
+  - Download via **Original Download** (browser download)  
+
+You can check **Remember my choice** to set your preferred default. You can change this setting anytime in the extension's settings.
+
+---
+
+## Model Download Location & LoRA Manager Settings
+
+To use the **one-click download function**, you must first set:
+
+- Your **Default LoRAs Root**  
+- Your **Default Checkpoints Root**  
+
+These are set within LoRA Manager's settings.
+
+When everything is configured, downloaded model files will be placed in:  
+
+`<Default_Models_Root>/<Base_Model_of_the_Model>/<First_Tag_of_the_Model>`
+
+
+Future updates will add more customization options for the default storage path.
+
+---
+
+## Backend Port Configuration
+
+If your **ComfyUI** or **LoRA Manager** backend is running on a port **other than the default 8188**, you must configure the backend port in the extension's settings.
+
+After correctly setting and saving the port, you'll see in the extension's header area:  
+- A **Healthy** status with the tooltip:  `Connected to LoRA Manager on port xxxx`
+
+
+---
+
+## Roadmap
+
+The extension will evolve alongside **LoRA Manager** improvements. Planned features include:
+
+- Support for **additional model types** (e.g., embeddings)  
+- One-click **Recipe Import**  
+- Display of in-library status for all resources in the **Resources Used** section of the image page  
+
+**Stay tuned — and thank you for your support!**
+
+---
+
