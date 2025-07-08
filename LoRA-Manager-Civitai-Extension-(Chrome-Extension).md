@@ -4,7 +4,9 @@ The **LoRA Manager Civitai Extension** is a Chrome extension designed to work se
 
 ✅ Instantly see which models are already present in your local library  
 ✅ Download new models with a single click  
-✅ Manage downloads efficiently with queue and parallel download support  
+✅ Manage downloads efficiently with queue and parallel download support
+
+![https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png](Civitai Models page)  
 
 ---
 
