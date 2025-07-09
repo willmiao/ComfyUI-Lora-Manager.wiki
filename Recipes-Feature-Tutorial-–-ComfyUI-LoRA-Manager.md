@@ -1,4 +1,4 @@
-# 📘 Using the Recipes Feature in ComfyUI LoRA Manager
+# Using the Recipes Feature in ComfyUI LoRA Manager
 
 The **Recipes** feature in LoRA Manager makes it easy to save, import, and reuse powerful LoRA combinations. Whether you're importing a generation from Civitai or saving your own custom setup, Recipes ensure you never lose track of the LoRAs and weights that work well together.
 
@@ -6,7 +6,7 @@ This guide explains how to use Recipes, with screenshots to help you follow alon
 
 ---
 
-## 📌 What is a Recipe?
+## What is a Recipe?
 
 A **Recipe** is a combination of LoRAs with their specific weight settings, along with prompts and generation parameters. This feature is especially helpful because:
 
@@ -16,7 +16,7 @@ A **Recipe** is a combination of LoRAs with their specific weight settings, alon
 
 ---
 
-## 📥 Importing Recipes from Civitai
+## Importing Recipes from Civitai
 
 You can import LoRA recipes from images on **Civitai** using either an image file or a URL.
 
@@ -48,7 +48,7 @@ You can import LoRA recipes from images on **Civitai** using either an image fil
 
 ---
 
-## 🚀 Sending Recipe to ComfyUI
+## Sending Recipe to ComfyUI
 
 In the latest version, you can now **send a recipe directly to your ComfyUI workflow**, skipping the manual copy-paste.
 
@@ -59,7 +59,7 @@ In the latest version, you can now **send a recipe directly to your ComfyUI work
 
 ---
 
-## 🧠 Saving Your Own Recipes
+## Saving Your Own Recipes
 
 You can also save custom recipes directly from your workflow.
 
@@ -73,7 +73,7 @@ You can also save custom recipes directly from your workflow.
 
 ---
 
-## ✏️ Managing Recipes
+## Managing Recipes
 
 ### 🖊️ Edit Recipe Names & Tags
 - Click the pencil icon to rename or tag your recipe for easier searching.
@@ -105,7 +105,7 @@ You can also save custom recipes directly from your workflow.
 
 ---
 
-## 🔍 Advanced Features
+## Advanced Features
 
 ### 📑 Metadata Types Supported
 
@@ -135,7 +135,7 @@ LoRA Manager supports three metadata formats:
 
 ---
 
-## ✅ Summary
+## Summary
 
 Recipes let you:
 
