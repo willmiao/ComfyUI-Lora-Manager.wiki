@@ -28,7 +28,7 @@ Your support helps make all of this possible — thank you! ❤️
 
 | Browser        | Installation Method                         |
 |----------------|---------------------------------------------|
-| **Google Chrome** | [Chrome Web Store link (pending approval)](#) |
+| **Google Chrome** | [Chrome Web Store link](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm?utm_source=item-share-cb) |
 | **Microsoft Edge** | Install via Chrome Web Store (compatible) |
 | **Brave Browser** | Install via Chrome Web Store (compatible) |
 | **Opera** | Install via Chrome Web Store (compatible) |
