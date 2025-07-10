@@ -33,7 +33,7 @@ Your support helps make all of this possible — thank you! ❤️
 | **Brave Browser** | Install via Chrome Web Store (compatible) |
 | **Opera** | Install via Chrome Web Store (compatible) |
 
-The extension has already been submitted to the Chrome Web Store and is currently pending review.
+For non-Chrome browsers (e.g., Microsoft Edge), you can typically install extensions from the Chrome Web Store by following these steps: open the extension’s Chrome Web Store page, click 'Get extension', then click 'Allow' when prompted to enable installations from other stores, and finally click 'Add extension' to complete the installation.
 
 ---
 
