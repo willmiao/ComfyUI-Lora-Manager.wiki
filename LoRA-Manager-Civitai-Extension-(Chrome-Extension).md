@@ -2,9 +2,9 @@
 
 The **LoRA Manager Civitai Extension** is a Chrome extension designed to work seamlessly with [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
 
-✅ Instantly see which models are already present in your local library  
-✅ Download new models with a single click  
-✅ Manage downloads efficiently with queue and parallel download support
+✅ **Instantly see which models are already present in your local library** (Free for all users)  
+🔒 Download new models with a single click *(Supporters only)*  
+🔒 Manage downloads efficiently with queue and parallel download support *(Supporters only)*
 
 ![Civitai Models page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png)  
 
@@ -12,13 +12,16 @@ The **LoRA Manager Civitai Extension** is a Chrome extension designed to work se
 
 ## Why Supporters Only?
 
-I've personally found this tool incredibly useful and I'd love to share it with everyone. However, to help ensure the sustainable development of LoRA Manager, this extension is currently available to **Patreon/Ko-fi monthly supporters only**. 
+I've personally found this tool incredibly useful and I'd love to share it with everyone. To support the ongoing development of LoRA Manager, most premium features of this extension are currently available to **Patreon/Ko-fi monthly supporters only**.
+
+That said, the ability to instantly detect which models already exist in your local library is **free for all users** — a small gift back to the community.
 
 LoRA Manager itself is completely free and open-source. I've invested a tremendous amount of time building it, with many more features planned. I genuinely want to keep improving LoRA Manager and contribute to the Stable Diffusion community. But without enough support, it's hard to keep this going.
 
 Your support helps make all of this possible — thank you! ❤️
 
 (_For those who previously supported me on Ko-fi with a one-time donation, I'll be sending out license keys individually as a thank-you._)
+
 
 ---
 
