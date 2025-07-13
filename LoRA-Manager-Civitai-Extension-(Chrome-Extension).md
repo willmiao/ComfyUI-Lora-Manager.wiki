@@ -1,6 +1,6 @@
 ## Overview
 
-The **LoRA Manager Civitai Extension** is a Chrome extension designed to work seamlessly with [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
+The **LoRA Manager Civitai Extension** is a Browser extension designed to work seamlessly with [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
 
 ✅ **Instantly see which models are already present in your local library** (Free for all users)  
 🔒 Download new models with a single click *(Supporters only)*  
@@ -29,14 +29,17 @@ Your support helps make all of this possible — thank you! ❤️
 
 ### Supported Browsers & Installation Methods
 
-| Browser        | Installation Method                         |
-|----------------|---------------------------------------------|
-| **Google Chrome** | [Chrome Web Store link](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm?utm_source=item-share-cb) |
-| **Microsoft Edge** | Install via Chrome Web Store (compatible) |
-| **Brave Browser** | Install via Chrome Web Store (compatible) |
-| **Opera** | Install via Chrome Web Store (compatible) |
+| Browser            | Installation Method                                                                 |
+|--------------------|-------------------------------------------------------------------------------------|
+| **Google Chrome**   | [Chrome Web Store link](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm?utm_source=item-share-cb) |
+| **Microsoft Edge**  | Install via Chrome Web Store (compatible)                                          |
+| **Brave Browser**   | Install via Chrome Web Store (compatible)                                          |
+| **Opera**           | Install via Chrome Web Store (compatible)                                          |
+| **Firefox**         | Self-distributed `.xpi` available via email (web download coming soon)             |
 
 For non-Chrome browsers (e.g., Microsoft Edge), you can typically install extensions from the Chrome Web Store by following these steps: open the extension’s Chrome Web Store page, click 'Get extension', then click 'Allow' when prompted to enable installations from other stores, and finally click 'Add extension' to complete the installation.
+
+Firefox support is currently available via self-distribution. Just drag and drop the `.xpi` file into your Firefox window to install. A public web download link will be added soon.
 
 ---
 
