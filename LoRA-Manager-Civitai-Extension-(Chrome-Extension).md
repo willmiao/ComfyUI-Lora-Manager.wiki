@@ -35,11 +35,9 @@ Your support helps make all of this possible — thank you! ❤️
 | **Microsoft Edge**  | Install via Chrome Web Store (compatible)                                          |
 | **Brave Browser**   | Install via Chrome Web Store (compatible)                                          |
 | **Opera**           | Install via Chrome Web Store (compatible)                                          |
-| **Firefox**         | Self-distributed `.xpi` available via email (web download coming soon)             |
+| **Firefox**         | <div id="firefox-install" class="install-ok"><a href="https://github.com/willmiao/lm-civitai-extension-firefox/releases/latest/download/extension.xpi">📦 Install Firefox Extension (reviewed and verified by Mozilla)</a></div>             |
 
 For non-Chrome browsers (e.g., Microsoft Edge), you can typically install extensions from the Chrome Web Store by following these steps: open the extension’s Chrome Web Store page, click 'Get extension', then click 'Allow' when prompted to enable installations from other stores, and finally click 'Add extension' to complete the installation.
-
-Firefox support is currently available via self-distribution. Just drag and drop the `.xpi` file into your Firefox window to install. A public web download link will be added soon.
 
 ---
 
@@ -48,6 +46,8 @@ Firefox support is currently available via self-distribution. Just drag and drop
 ### LoRA Manager Backend Setup
 
 To let the extension work correctly, **LoRA Manager backend must have CORS headers enabled**.
+
+> ✅ **Note:** Starting from **LoRA Manager v0.8.20** and **LM Civitai Extension v0.3.2**, this setup is no longer required.
 
 - **Standalone Mode**:  
   CORS headers are enabled by default. No extra steps required.
