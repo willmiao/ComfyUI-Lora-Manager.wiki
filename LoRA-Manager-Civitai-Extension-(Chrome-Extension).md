@@ -117,7 +117,19 @@ When everything is configured, downloaded model files will be placed in:
 `<Default_Models_Root>/<Base_Model_of_the_Model>/<First_Tag_of_the_Model>`
 
 
-Future updates will add more customization options for the default storage path.
+### Update: Custom Path Mapping (2025-07-17)  
+
+A new configuration option now allows customizing how base models and Civitai tags map to directories when downloading models via the LM Civitai Extension.  
+
+**Key details:**  
+- Available in the latest nightly build  
+- Configuration file: `path_mappings.yaml` (copy from `path_mappings.yaml.example`)  
+- Includes detailed instructions and examples  
+- Requires restart after editing  
+
+> **Note:** A UI configuration interface will be added in a future update once the feature stabilizes. We welcome your feedback on this new functionality!  
+
+The example file can be found in your LoRA Manager directory. Simply customize it to match your preferred directory structure.  
 
 ---
 
