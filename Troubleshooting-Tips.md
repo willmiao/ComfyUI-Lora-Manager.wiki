@@ -1,5 +1,3 @@
-## 🔧 Troubleshooting Tips
-
 Before reporting an issue or diving into the FAQ, please go through these quick checks—they solve most common problems:
 
 1. ⚠**Avoid using ComfyUI Nightly Builds**⚠  
