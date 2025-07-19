@@ -10,7 +10,7 @@ The **LoRA Manager Civitai Extension** is a Browser extension designed to work s
 
 ---
 
-## Why Supporters Only?
+## Why Are Premium Features for Supporters Only?
 
 I've personally found this tool incredibly useful and I'd love to share it with everyone. To support the ongoing development of LoRA Manager, most premium features of this extension are currently available to **Patreon/Ko-fi monthly supporters only**.
 
