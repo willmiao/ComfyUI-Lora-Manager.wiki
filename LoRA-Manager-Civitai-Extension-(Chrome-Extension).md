@@ -50,7 +50,7 @@ I understand concerns around browser extensions and privacy, and I want to be fu
 
 - 🌐 **Minimal Network Access**  
   The only external server this extension connects to is:  
-  **[https://willmiao.shop](https://willmiao.shop)** — used solely for **license validation**.
+  **`https://willmiao.shop`** — used solely for **license validation**.
 
   It does **not collect, transmit, or store any personal or usage data**.  
   No browsing history, no user IDs, no analytics, no hidden trackers.
