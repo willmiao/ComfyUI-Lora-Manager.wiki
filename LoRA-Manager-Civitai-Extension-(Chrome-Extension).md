@@ -62,33 +62,6 @@ I value your trust and are committed to keeping your local setup private and sec
 
 ---
 
-## Getting Started
-
-### LoRA Manager Backend Setup
-
-~~To let the extension work correctly, **LoRA Manager backend must have CORS headers enabled**.~~
-
-> ✅ **Note:** Starting from **LoRA Manager v0.8.20** and **LM Civitai Extension v0.3.2**, this setup is no longer required.
-
-- **Standalone Mode**:  
-  ~~CORS headers are enabled by default. No extra steps required.~~
-
-- **ComfyUI Mode**:  
-  - **Web Version**:  
-    ~~Add `--enable-cors-header` to your startup command, e.g.:~~
-    ```bash
-    python main.py --enable-cors-header
-    ```
-  - **Desktop Version**:  
-   ~~Go to `Settings > Server-Config > Network`~~
-   ~~In **Enable CORS header**, input:~~
-    ```
-    *
-    ```  
-    ~~Save the settings and restart ComfyUI.~~
-
----
-
 ## How to Use
 
 After installing the extension, you'll automatically get a **14-day trial**.
