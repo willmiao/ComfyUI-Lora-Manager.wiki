@@ -111,19 +111,13 @@ When everything is configured, downloaded model files will be placed in:
 `<Default_Models_Root>/<Base_Model_of_the_Model>/<First_Tag_of_the_Model>`
 
 
-### Update: Custom Path Mapping (2025-07-17)  
+### Update: Default Path Customization (2025-07-21)  
 
-A new configuration option now allows customizing how base models and Civitai tags map to directories when downloading models via the LM Civitai Extension.  
+A new setting to customize the default download path has been added in the nightly version. You can now personalize where models are saved when downloading via the LM Civitai Extension.
 
-**Key details:**  
-- Available in the latest nightly build  
-- Configuration file: `path_mappings.yaml` (copy from `path_mappings.yaml.example`)  
-- Includes detailed instructions and examples  
-- Requires restart after editing  
+![Default Path Customization](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/default-path-customization.png)
 
-> **Note:** A UI configuration interface will be added in a future update once the feature stabilizes. We welcome your feedback on this new functionality!  
-
-The example file can be found in your LoRA Manager directory. Simply customize it to match your preferred directory structure.  
+The previous YAML path mapping file will be deprecated—settings will now be unified in settings.json to simplify configuration.
 
 ---
 
