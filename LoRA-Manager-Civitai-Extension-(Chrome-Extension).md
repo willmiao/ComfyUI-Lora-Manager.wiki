@@ -66,6 +66,10 @@ I value your trust and are committed to keeping your local setup private and sec
 
 After installing the extension, you'll automatically get a **14-day trial**.
 
+> ⚠️ Note: There seems to be an issue with the current trial system — in some cases, even if it's your first installation, it may show "trial license expired." I'll work on fixing this as soon as possible.  
+> In the meantime, you can email me at **willmiao.dev@gmail.com** to request a trial license, and I'll get back to you promptly with a 14-day trial key.  
+> Thank you for your understanding and support. *(2025-07-29)*
+
 When the extension is correctly installed and your license is valid:
 
 - Open **Civitai**, and you'll see visual indicators added by the extension on model cards, showing:
