@@ -64,11 +64,7 @@ I value your trust and are committed to keeping your local setup private and sec
 
 ## How to Use
 
-After installing the extension, you'll automatically get a **14-day trial**.
-
-> ⚠️ Note: There seems to be an issue with the current trial system — in some cases, even if it's your first installation, it may show "trial license expired." I'll work on fixing this as soon as possible.  
-> In the meantime, you can email me at **willmiao.dev@gmail.com** to request a trial license, and I'll get back to you promptly with a 14-day trial key.  
-> Thank you for your understanding and support. *(2025-07-29)*
+After installing the extension, you can activate a **14-day trial** with just one click.
 
 When the extension is correctly installed and your license is valid:
 
@@ -98,6 +94,10 @@ When switching to a specific version by clicking a version button:
 You can check **Remember my choice** to set your preferred default. You can change this setting anytime in the extension's settings.
 
 ![Civitai Model Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
+
+### Resources on Image Pages (2025-08-05) — now shows in-library indicators for image resources. ‘Import image as recipe’ coming soon!
+
+![Civitai Image Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-image-page.jpg)
 
 ---
 
@@ -139,9 +139,9 @@ After correctly setting and saving the port, you'll see in the extension's heade
 
 The extension will evolve alongside **LoRA Manager** improvements. Planned features include:
 
-- Support for **additional model types** (e.g., embeddings)  
-- One-click **Recipe Import**  
-- Display of in-library status for all resources in the **Resources Used** section of the image page  
+- [x] Support for **additional model types** (e.g., embeddings)
+- [ ] One-click **Recipe Import**  
+- [x] Display of in-library status for all resources in the **Resources Used** section of the image page  
 
 **Stay tuned — and thank you for your support!**
 
