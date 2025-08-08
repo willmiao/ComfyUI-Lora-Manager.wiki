@@ -2,23 +2,24 @@
 
 The **LoRA Manager Civitai Extension** is a Browser extension designed to work seamlessly with [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
 
-✅ **Instantly see which models are already present in your local library** (Free for all users)  
-🔒 Download new models with a single click *(Supporters only)*  
-🔒 Manage downloads efficiently with queue and parallel download support *(Supporters only)*
+✅ Instantly see which models are already present in your local library  
+✅ Download new models with a single click  
+✅ Manage downloads efficiently with queue and parallel download support  
+✅ Keep your downloaded models automatically organized according to your custom settings    
 
 ![Civitai Models page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png)  
 
 ---
 
-## Why Are Premium Features for Supporters Only?
+## Why Are All Features for Supporters Only?
 
-I've personally found this tool incredibly useful and I'd love to share it with everyone. To support the ongoing development of LoRA Manager, most premium features of this extension are currently available to **Patreon/Ko-fi monthly supporters only**.
+I love building tools for the Stable Diffusion and ComfyUI communities, and LoRA Manager is a passion project that I've poured countless hours into. When I created this companion extension, my hope was to offer its core features for free, as a thank-you to all of you.
 
-That said, the ability to instantly detect which models already exist in your local library is **free for all users** — a small gift back to the community.
+Unfortunately, I've reached a point where I need to be realistic. The level of support from the free model has been far lower than what's needed to justify the continuous development and maintenance for both projects. It was a difficult decision, but I've chosen to make the extension's features exclusive to supporters.
 
-LoRA Manager itself is completely free and open-source. I've invested a tremendous amount of time building it, with many more features planned. I genuinely want to keep improving LoRA Manager and contribute to the Stable Diffusion community. But without enough support, it's hard to keep this going.
+This change is crucial for me to be able to continue dedicating my time to improving the free and open-source LoRA Manager, which I'm committed to keeping available for everyone.
 
-Your support helps make all of this possible — thank you! ❤️
+Your support does more than just unlock a few features—it allows me to keep innovating and ensures the core LoRA Manager project thrives. I'm incredibly grateful for your understanding and any support you can offer. ❤️
 
 (_For those who previously supported me on Ko-fi with a one-time donation, I'll be sending out license keys individually as a thank-you._)
 
@@ -64,7 +65,7 @@ I value your trust and are committed to keeping your local setup private and sec
 
 ## How to Use
 
-After installing the extension, you can activate a **14-day trial** with just one click.
+After installing the extension, you'll automatically receive a **14-day trial** to explore all features.
 
 When the extension is correctly installed and your license is valid:
 
@@ -142,6 +143,7 @@ The extension will evolve alongside **LoRA Manager** improvements. Planned featu
 - [x] Support for **additional model types** (e.g., embeddings)
 - [ ] One-click **Recipe Import**  
 - [x] Display of in-library status for all resources in the **Resources Used** section of the image page  
+- [ ] One-click **Auto-organize Models** *(Coming soon)*
 
 **Stay tuned — and thank you for your support!**
 
