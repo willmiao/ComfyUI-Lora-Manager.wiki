@@ -42,21 +42,21 @@ For non-Chrome browsers (e.g., Microsoft Edge), you can typically install extens
 
 ---
 
-## 🔒 Privacy & Security
+## Privacy & Security
 
 I understand concerns around browser extensions and privacy, and I want to be fully transparent about how the **LM Civitai Extension** works:
 
-- ✅ **Reviewed and Verified**  
+- **Reviewed and Verified**  
   This extension has been **manually reviewed and approved by the Chrome Web Store**. The Firefox version uses the **exact same code** (only the packaging format differs) and has passed **Mozilla’s Add-on review**.
 
-- 🌐 **Minimal Network Access**  
+- **Minimal Network Access**  
   The only external server this extension connects to is:  
   **`https://willmiao.shop`** — used solely for **license validation**.
 
   It does **not collect, transmit, or store any personal or usage data**.  
   No browsing history, no user IDs, no analytics, no hidden trackers.
 
-- 🔐 **Local-Only Model Detection**  
+- **Local-Only Model Detection**  
   Model detection and LoRA Manager communication all happen **locally** within your browser, directly interacting with your local LoRA Manager backend.
 
 I value your trust and are committed to keeping your local setup private and secure. If you have any questions, feel free to reach out!
