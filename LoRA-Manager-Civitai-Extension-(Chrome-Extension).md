@@ -65,7 +65,7 @@ I value your trust and are committed to keeping your local setup private and sec
 
 ## How to Use
 
-After installing the extension, you'll automatically receive a **14-day trial** to explore all features.
+After installing the extension, you'll automatically receive a **7-day trial** to explore all features.
 
 When the extension is correctly installed and your license is valid:
 
