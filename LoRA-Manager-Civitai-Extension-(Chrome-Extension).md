@@ -168,7 +168,7 @@ The extension will evolve alongside **LoRA Manager** improvements. Planned featu
 - [x] Support for **additional model types** (e.g., embeddings)
 - [ ] One-click **Recipe Import**  
 - [x] Display of in-library status for all resources in the **Resources Used** section of the image page  
-- [ ] One-click **Auto-organize Models** *(Coming soon)*
+- [x] One-click **Auto-organize Models**
 
 **Stay tuned — and thank you for your support!**
 
