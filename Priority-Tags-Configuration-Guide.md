@@ -1,5 +1,3 @@
-# Priority Tags Configuration Guide
-
 This guide explains how to tailor the tag priority order that powers folder naming and tag suggestions in the LoRA Manager. You only need to edit the comma-separated list of entries shown in the **Priority Tags** field for each model type.
 
 ## 1. Pick the Model Type
