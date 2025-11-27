@@ -96,9 +96,15 @@ You can check **Remember my choice** to set your preferred default. You can chan
 
 ![Civitai Model Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
 
-### Resources on Image Pages (2025-08-05) — now shows in-library indicators for image resources. ‘Import image as recipe’ coming soon!
+### Resources on Image Pages — now shows in-library indicators for image resources plus one-click recipe import
+
+- **One-Click Import Civitai Image as Recipe** — Import any Civitai image as a recipe with a single click in the Resources Used panel.
+- **Auto-Queue Missing Assets** — In Settings you can decide if LoRAs or checkpoints referenced by that image should automatically be added to your download queue.
+- **More Accurate Metadata** — Importing directly from the page is faster than copying inside LM and keeps on-site tags and other metadata perfectly aligned.
 
 ![Civitai Image Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-image-page.jpg)
+
+[![alt](url)](https://github.com/user-attachments/assets/41fd4240-c949-4f83-bde7-8f3124c09494)
 
 ---
 
@@ -166,11 +172,10 @@ _Thanks to user **Temikus** for sharing this solution!_
 The extension will evolve alongside **LoRA Manager** improvements. Planned features include:
 
 - [x] Support for **additional model types** (e.g., embeddings)
-- [ ] One-click **Recipe Import**  
+- [x] One-click **Recipe Import**  
 - [x] Display of in-library status for all resources in the **Resources Used** section of the image page  
 - [x] One-click **Auto-organize Models**
 
 **Stay tuned — and thank you for your support!**
 
 ---
-
