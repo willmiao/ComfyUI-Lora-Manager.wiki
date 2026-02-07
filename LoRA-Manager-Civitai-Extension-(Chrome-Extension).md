@@ -86,15 +86,16 @@ Clicking the download button adds the corresponding model version to the downloa
 
 On a specific model page, visual indicators also appear on version buttons, showing which versions are already in your local library.
 
-When switching to a specific version by clicking a version button:
+**Starting from v0.4.8**, model pages use a dedicated download button for better compatibility. When switching to a specific version by clicking a version button:
 
-- Clicking the download button will open a dropdown:
-  - Download via **LoRA Manager**  
-  - Download via **Original Download** (browser download)  
-
-You can check **Remember my choice** to set your preferred default. You can change this setting anytime in the extension's settings.
+- The new **dedicated download button** directly triggers download via **LoRA Manager**
+- The **original download button** remains unchanged for standard browser downloads
 
 ![Civitai Model Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
+
+### Hide Models Already in Library (Beta)
+
+**New in v0.4.8**: A new **Hide models already in library (Beta)** option makes it easier to focus on models you haven't added yet. It can be enabled from Settings, or toggled quickly using **Ctrl + Shift + H** (macOS: **Command + Shift + H**).
 
 ### Resources on Image Pages — now shows in-library indicators for image resources plus one-click recipe import
 
@@ -172,9 +173,10 @@ _Thanks to user **Temikus** for sharing this solution!_
 The extension will evolve alongside **LoRA Manager** improvements. Planned features include:
 
 - [x] Support for **additional model types** (e.g., embeddings)
-- [x] One-click **Recipe Import**  
-- [x] Display of in-library status for all resources in the **Resources Used** section of the image page  
+- [x] One-click **Recipe Import**
+- [x] Display of in-library status for all resources in the **Resources Used** section of the image page
 - [x] One-click **Auto-organize Models**
+- [x] **Hide models already in library (Beta)** - Focus on models you haven't added yet
 
 **Stay tuned — and thank you for your support!**
 
