@@ -26,7 +26,10 @@ _Subtitles available in English, 中文, and 日本語._
 
 ---
 
+## Guides
+
+- [aria2 Download Backend (Experimental)](./Aria2-Download-Backend-(Experimental)) - Set up the experimental aria2 downloader for better throughput and improved download stability.
+
 💬 Need help? Join the [Discord community](https://discord.gg/vcqNrWVFvM) or open an issue.
 
 📁 GitHub Repository: [ComfyUI LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager)
-
