@@ -28,6 +28,7 @@ _Subtitles available in English, 中文, and 日本語._
 
 ## Guides
 
+- [Remote Open for Example Images](./Remote-Open-for-Example-Images) - Configure how the "Open Example Images" button behaves when ComfyUI runs on a remote or headless machine.
 - [aria2 Download Backend (Experimental)](./Aria2-Download-Backend-(Experimental)) - Set up the experimental aria2 downloader for better throughput and improved download stability.
 
 💬 Need help? Join the [Discord community](https://discord.gg/vcqNrWVFvM) or open an issue.
