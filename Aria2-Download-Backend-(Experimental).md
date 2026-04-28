@@ -1,5 +1,3 @@
-# aria2 Download Backend (Experimental)
-
 ## Overview
 
 LoRA Manager now supports choosing the backend used for model downloads.
