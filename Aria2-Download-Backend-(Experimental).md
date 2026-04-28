@@ -16,7 +16,7 @@ The built-in Python downloader works well and remains the default, but it runs i
 
 The experimental **aria2** backend was added to help with situations where users want:
 
-- Better download speed
+- Better download speed (~3x faster in testing)
 - Better bandwidth utilization
 - Downloads handled by a dedicated external tool
 - Less risk of heavy downloads contributing to ComfyUI lag or stuck generations
@@ -29,12 +29,6 @@ The experimental **aria2** backend was added to help with situations where users
 [`aria2`](https://aria2.github.io/) is a lightweight command-line download utility designed for efficient file transfers.
 
 It supports segmented downloading and multiple connections, which can help improve throughput when downloading large files. It is widely used and well suited for handling model downloads outside the main Python backend process.
-
----
-
-## Performance
-
-In testing, using aria2 as the download backend resulted in download speeds **at least 3x faster** compared to the built-in Python downloader.
 
 ---
 
