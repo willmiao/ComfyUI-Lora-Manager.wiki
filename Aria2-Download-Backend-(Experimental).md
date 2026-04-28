@@ -32,6 +32,12 @@ It supports segmented downloading and multiple connections, which can help impro
 
 ---
 
+## Performance
+
+In testing, using aria2 as the download backend resulted in download speeds **at least 3x faster** compared to the built-in Python downloader.
+
+---
+
 ## Install aria2
 
 ### Windows
