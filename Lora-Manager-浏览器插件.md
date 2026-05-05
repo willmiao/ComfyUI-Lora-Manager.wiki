@@ -9,12 +9,12 @@
 ✅ 使用下载队列和并行下载高效管理任务  
 ✅ 自动将下载的模型按照你的自定义规则整理入库  
 
-![Civitai 模型页](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png)
+![Civitai 模型页](./wiki-images/civitai-models-page.png)
 
 **最新更新：**  
 现已支持在 [CivArchive](https://civarchive.com/)（原 CivitaiArchive）网站上浏览并显示模型状态。
 
-![CivArchive 模型页](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civarchive-models-page.png)
+![CivArchive 模型页](./wiki-images/civarchive-models-page.png)
 
 ---
 
@@ -64,14 +64,14 @@
 
 你可勾选「记住我的选择」，稍后可在扩展设置中修改。
 
-![模型页示例](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
+![模型页示例](./wiki-images/civitai-model-page.png)
 
 ### 新增：图片页资源标记（2025-08-05）
 
 现在图片页中的「使用资源」部分也会显示是否已在本地库中。  
 即将上线：「一键导入图片为配方」功能。
 
-![图片页示例](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-image-page.jpg)
+![图片页示例](./wiki-images/civitai-image-page.jpg)
 
 ---
 
@@ -94,7 +94,7 @@
 夜间版本新增了默认路径自定义功能，  
 你可在设置中调整模型的保存位置，下载路径与 LM 完全一致。
 
-![路径自定义示例](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/default-path-customization.png)
+![路径自定义示例](./wiki-images/default-path-customization.png)
 
 ---
 

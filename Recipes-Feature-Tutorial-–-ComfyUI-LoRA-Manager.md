@@ -28,11 +28,11 @@ You can import LoRA recipes from images on **Civitai** using either an image fil
 4. Paste the URL and click **Fetch Image**.
 5. LoRA Manager will analyze the image and show you all the LoRAs used.
 
-![Import recipe via URL](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/import-recipe-url.png)
+![Import recipe via URL](./wiki-images/import-recipe-url.png)
 
 6. Click **Download Missing LoRAs**, select a folder, and let LoRA Manager handle the downloads.
 
-![Downloading missing loras](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-download-missing.png)
+![Downloading missing loras](./wiki-images/recipe-download-missing.png)
 
 7. The recipe is saved. You're ready to use it in your workflow.
 
@@ -44,7 +44,7 @@ You can import LoRA recipes from images on **Civitai** using either an image fil
 2. In the **Recipes** tab, click **Import** and select the image.
 3. LoRA Manager will extract the metadata and display all LoRAs and settings used.
 
-![Recipe details](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-detail.png)
+![Recipe details](./wiki-images/recipe-detail.png)
 
 ---
 
@@ -55,7 +55,7 @@ In the latest version, you can now **send a recipe directly to your ComfyUI work
 1. Click the **Send to Workflow** button on a recipe card.
 2. It will populate the **LoRA Loader** node with all LoRAs and weights.
 
-![Send recipe to workflow](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-send-to-workflow.png)
+![Send recipe to workflow](./wiki-images/recipe-send-to-workflow.png)
 
 ---
 
@@ -69,7 +69,7 @@ You can also save custom recipes directly from your workflow.
 2. Click **Save Recipe**.
 3. Your active LoRA configuration (names + weights) will be saved.
 
-![Save recipe](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-save.png)
+![Save recipe](./wiki-images/recipe-save.png)
 
 ---
 
@@ -84,7 +84,7 @@ You can also save custom recipes directly from your workflow.
 - If a LoRA used in a recipe was deleted, it will appear as **deleted**.
 - Click the **"deleted"** badge to reconnect it.
 
-![Reconnect deleted loras](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-reconnect-deleted.png)
+![Reconnect deleted loras](./wiki-images/recipe-reconnect-deleted.png)
 
 ---
 
@@ -92,7 +92,7 @@ You can also save custom recipes directly from your workflow.
 
 - Click **View all LoRAs in this recipe** to inspect them on the **LoRAs** page.
 
-![View all loras in a recipe](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-view-loras.png)
+![View all loras in a recipe](./wiki-images/recipe-view-loras.png)
 
 ---
 
@@ -101,7 +101,7 @@ You can also save custom recipes directly from your workflow.
 - When viewing a LoRA detail page, go to the **Recipes** tab.
 - Click **View All in Recipes** to see where it's used.
 
-![Recipes tab of a lora](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/lora-recipes-tab.png)
+![Recipes tab of a lora](./wiki-images/lora-recipes-tab.png)
 
 ---
 
@@ -122,7 +122,7 @@ LoRA Manager supports three metadata formats:
 - Click **Find Duplicates** to scan and batch delete duplicates.
 - You'll be notified if duplicates are detected during import.
 
-![Find duplicates](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-find-duplicates.png)
+![Find duplicates](./wiki-images/recipe-find-duplicates.png)
 
 ---
 
@@ -131,7 +131,7 @@ LoRA Manager supports three metadata formats:
 - Recipes imported via URL now store the original Civitai link.
 - You can click to view the source or manually edit it in recipe settings.
 
-![Recipe source url](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/recipe-source-path.png)
+![Recipe source url](./wiki-images/recipe-source-path.png)
 
 ---
 

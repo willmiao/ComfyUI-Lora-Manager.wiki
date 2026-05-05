@@ -7,11 +7,11 @@ The **LoRA Manager Civitai Extension** is a Browser extension designed to work s
 ✅ Manage downloads efficiently with queue and parallel download support  
 ✅ Keep your downloaded models automatically organized according to your custom settings    
 
-![Civitai Models page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-models-page.png) 
+![Civitai Models page](./wiki-images/civitai-models-page.png) 
 
 **Update:** It now also supports browsing on [CivArchive](https://civarchive.com/) (formerly CivitaiArchive). 
 
-![CivArchive Models page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civarchive-models-page.png)  
+![CivArchive Models page](./wiki-images/civarchive-models-page.png)  
 
 ---
 
@@ -91,7 +91,7 @@ On a specific model page, visual indicators also appear on version buttons, show
 - The new **dedicated download button** directly triggers download via **LoRA Manager**
 - The **original download button** remains unchanged for standard browser downloads
 
-![Civitai Model Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-model-page.png)
+![Civitai Model Page](./wiki-images/civitai-model-page.png)
 
 ### Hide Models Already in Library (Beta)
 
@@ -103,7 +103,7 @@ On a specific model page, visual indicators also appear on version buttons, show
 - **Auto-Queue Missing Assets** — In Settings you can decide if LoRAs or checkpoints referenced by that image should automatically be added to your download queue.
 - **More Accurate Metadata** — Importing directly from the page is faster than copying inside LM and keeps on-site tags and other metadata perfectly aligned.
 
-![Civitai Image Page](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/civitai-image-page.jpg)
+![Civitai Image Page](./wiki-images/civitai-image-page.jpg)
 
 [![alt](url)](https://github.com/user-attachments/assets/41fd4240-c949-4f83-bde7-8f3124c09494)
 
@@ -127,7 +127,7 @@ When everything is configured, downloaded model files will be placed in:
 
 A new setting to customize the default download path has been added in the nightly version. You can now personalize where models are saved when downloading via the LM Civitai Extension.
 
-![Default Path Customization](https://github.com/willmiao/ComfyUI-Lora-Manager/blob/main/wiki-images/default-path-customization.png)
+![Default Path Customization](./wiki-images/default-path-customization.png)
 
 The previous YAML path mapping file will be deprecated—settings will now be unified in settings.json to simplify configuration.
 
