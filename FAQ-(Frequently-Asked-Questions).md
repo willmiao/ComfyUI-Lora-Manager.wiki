@@ -1,5 +1,50 @@
 ## FAQ
 
+### Q: I'm getting strange errors, previews aren't showing, or model data looks wrong. What should I try first?
+
+**A:** Try **Rebuild Cache** — it's the first thing to check when things go wrong.
+
+LoRA Manager uses a caching system to pre-process model metadata, which dramatically improves startup speed and overall performance. Instead of scanning and parsing every file on each load, the cache serves previously collected data.
+
+The cache can become stale in a few common scenarios:
+
+- You manually edited `.metadata.json` files alongside your models.
+- You changed the model directory structure, moved files, or added/removed models externally.
+- The cache has been running for an extended period without a refresh.
+
+When this happens, it can produce confusing symptoms — odd error messages, missing previews, incorrect thumbnails, or models not appearing where they should. Before asking for help or diving into logs, try rebuilding the cache first.
+
+**To rebuild the cache:**
+
+On the **LoRAs**, **Checkpoints**, **Embeddings**, or **Recipes** page, locate the **Refresh** button. Click the **caret icon (▾)** next to it — this opens a dropdown with additional actions. The second option, **Rebuild Cache**, will clear and fully regenerate the cache for that category from scratch.
+
+Rebuild the cache on each affected page individually. No server restart is needed.
+
+---
+
+### Q: How do I switch to the nightly version?
+
+**A:** Some features, fixes, or improvements may only be available in the nightly version. If you'd like to try them before the next release, you can switch from the stable release to the nightly channel.
+
+The steps depend on which version of ComfyUI Manager you're using:
+
+**If you're using the legacy custom node version:**
+
+1. Open **ComfyUI Manager**.
+2. Search for **LoRA Manager**.
+3. Click **Switch Ver.** and select **nightly** from the options.
+
+**If you're using the new built-in Manager:**
+
+1. In ComfyUI, click **Extensions** to open **Nodes Manager**.
+2. Search for **LoRA Manager**.
+3. Click the version number under the **Version** column.
+4. Select **Nightly** from the dropdown.
+
+Once switched, the nightly version will be pulled and installed. You can switch back to the stable release at any time using the same steps.
+
+---
+
 ### Q: Why am I getting the error message "Invalid or missing CivitAI API key, or early access restriction" when trying to download models?
 
 **A:** This error usually occurs for one of the following reasons:
@@ -9,18 +54,7 @@
 
 Make sure your API key is entered correctly in the settings, and check the model's access status on CivitAI.
 
-***
-
-### Q: I can't update LoRA Manager via ComfyUI Manager.
-
-**A:** This happens because ComfyUI Manager sometimes accidentally deletes the `.git` folder from certain custom nodes, which prevents normal updates.
-
-To fix this, I’ve provided a `.git` recovery zip. Just download and extract it, then copy the `.git` folder into your LoRA Manager directory. After that, updates via ComfyUI Manager should work as expected.
-
-[Download the .git recovery zip](https://drive.google.com/file/d/1g9wPFR6I7SPAf4W-sJQk0u3-85TEN3V9/view?usp=drive_link)
-
-***
-
+---
 
 ### Q: Can I connect a string to the input widget of the LoRA Loader node?
 
