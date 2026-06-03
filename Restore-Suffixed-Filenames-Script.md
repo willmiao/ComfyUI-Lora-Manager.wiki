@@ -1,10 +1,8 @@
-# Restore Suffixed Filenames Script
-
-A utility script to revert leftover `-{first4ofSHA256}` hash suffixes that LoRA Manager's old duplicate filename resolver appended to filenames.
+A utility script to revert leftover `-{4bit-hash}` hash suffixes that LoRA Manager's old duplicate filename resolver appended to filenames.
 
 **Example:** `my_lora-a3f7.safetensors` → `my_lora.safetensors`
 
-With full-path LoRA syntax (`<lora:subfolder/name:1.0>`) now available, these suffixes are unnecessary and can be cleaned up.
+With full-path LoRA syntax (`<lora:relative/path/name:1.0>`) now available, these suffixes are unnecessary and can be cleaned up.
 
 ## Usage
 
@@ -25,7 +23,7 @@ The script scans all model folders configured in LoRA Manager settings (loras, c
 
 - **Skips** files whose original name already exists in the same directory — those are likely from download conflicts, not the old resolver.
 - **Dry-run by default** — no files are modified unless `--apply` is passed.
-- **Sidecar files** (`.metadata.json`, `.civitai.info`) and preview images are renamed alongside the model file.
+- **Sidecar files** (`.metadata.json`) and preview images are renamed alongside the model file.
 
 ## After Restoring
 
