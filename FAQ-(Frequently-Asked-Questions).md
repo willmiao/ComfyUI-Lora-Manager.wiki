@@ -63,3 +63,19 @@ Make sure your API key is entered correctly in the settings, and check the model
 The input widget in the LoRA Loader node is designed for quick referencing of available LoRAs and displaying a visual interface for users to easily view and control them. A key feature is that changes made in the widget are instantly detected by the node—without needing to run the workflow.
 
 In contrast, a standard input only provides its value when the workflow is actually executed.
+
+---
+
+### Q: Where are my recipes stored on disk?
+
+**A:** It depends on whether you've set a custom Recipes Storage Path.
+
+**If you haven't set a custom path** — recipes are stored in the `recipes/` folder under the first LoRA root directory (alphabetically). For example:
+
+```
+ComfyUI/models/loras/recipes/
+```
+
+**If you've set a custom path** (Settings → Recipes Storage Path) — recipes are stored at whatever path you specified.
+
+**Migrated ComfyUI and can't find your recipes?** Look for the `recipes/` folder under the LoRA root in your old ComfyUI installation, then copy the entire folder to the corresponding LoRA root in your new setup. If you were using a custom path, make sure that path still exists and is correctly set in your new environment.
