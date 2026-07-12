@@ -56,6 +56,15 @@ Make sure your API key is entered correctly in the settings, and check the model
 
 ---
 
+### Q: Can I quickly see which LoRAs I haven't sorted into a folder yet?
+
+**A:** There's no dedicated "unsorted" filter (and it's not planned), but you can find them using the existing folder tree on the left sidebar.
+
+- **If you use Priority Tags** with a path template like `/{model_type}/{first_tag}` — open the `no tags` folder. That's where models land when nothing in your priority list matches their tags.
+- **If you organize manually** — click your root LoRAs directory in the folder tree. Any model file sitting directly there (not inside a subfolder) hasn't been moved into a folder yet.
+
+---
+
 ### Q: Can I connect a string to the input widget of the LoRA Loader node?
 
 **A:** No, you can't. The widget behaves very differently from a standard input.
@@ -63,6 +72,8 @@ Make sure your API key is entered correctly in the settings, and check the model
 The input widget in the LoRA Loader node is designed for quick referencing of available LoRAs and displaying a visual interface for users to easily view and control them. A key feature is that changes made in the widget are instantly detected by the node—without needing to run the workflow.
 
 In contrast, a standard input only provides its value when the workflow is actually executed.
+
+---
 
 ---
 
@@ -79,3 +90,17 @@ ComfyUI/models/loras/recipes/
 **If you've set a custom path** (Settings → Recipes Storage Path) — recipes are stored at whatever path you specified.
 
 **Migrated ComfyUI and can't find your recipes?** Look for the `recipes/` folder under the LoRA root in your old ComfyUI installation, then copy the entire folder to the corresponding LoRA root in your new setup. If you were using a custom path, make sure that path still exists and is correctly set in your new environment.
+
+---
+
+### Q: I run multiple ComfyUI instances with different model directories. Do they share LoRA Manager settings?
+
+**A:** Yes — when Portable Mode is off (the default), all instances share the same cache and settings (`~/.config/ComfyUI-LoRA-Manager/` on Linux). This means one instance may show models from another instance's directories until you manually refresh the model list.
+
+To isolate settings per instance, run each instance with this environment variable:
+
+```bash
+LORA_MANAGER_PORTABLE=1 python main.py --port 8188
+```
+
+When set, LoRA Manager stores `settings.json`, cache, wildcards, and backups inside the plugin's own repository directory instead of the shared user configuration folder. It also enables Portable Mode in the configuration file, so the setting persists — you only need the environment variable once.
