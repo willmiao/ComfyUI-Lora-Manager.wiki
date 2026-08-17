@@ -75,8 +75,6 @@ In contrast, a standard input only provides its value when the workflow is actua
 
 ---
 
----
-
 ### Q: Where are my recipes stored on disk?
 
 **A:** It depends on whether you've set a custom Recipes Storage Path.
@@ -104,3 +102,11 @@ LORA_MANAGER_PORTABLE=1 python main.py --port 8188
 ```
 
 When set, LoRA Manager stores `settings.json`, cache, wildcards, and backups inside the plugin's own repository directory instead of the shared user configuration folder. It also enables Portable Mode in the configuration file, so the setting persists — you only need the environment variable once.
+
+***
+
+### Q: I'm getting duplicate filename warnings. How can I fix this?
+
+**A:** When using the legacy (A1111) LoRA syntax format, LoRA tags reference models by file name only, so file names must be unique across all subfolders of your LoRA directory.
+
+You can either switch to full path syntax, or use the Doctor's conflict resolver to rename the duplicates. See [LoRA Syntax and Duplicate Filenames](./LoRA-Syntax-and-Duplicate-Filenames) for details.
