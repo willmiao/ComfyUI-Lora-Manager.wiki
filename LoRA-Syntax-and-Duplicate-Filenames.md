@@ -1,5 +1,3 @@
-# LoRA Syntax and Duplicate Filenames
-
 ## Overview
 
 LoraManager's LoRA nodes (such as **Lora Loader (LoraManager)**, **Lora Stacker**, and the Text/Prompt (LoraManager) family) take their LoRA list from a text input written in the A1111-style syntax tag `<lora:name:1.0>`.
