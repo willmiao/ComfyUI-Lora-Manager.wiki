@@ -42,9 +42,9 @@ The Doctor includes a **Duplicate Filename Conflicts** check that scans your LoR
 
 **How to run it:** open the LoRA Manager web UI, click the **Doctor** button in the toolbar, and look for the **Duplicate Filename Conflicts** check.
 
-If conflicts are found, click **Resolve Conflicts** to rename the conflicting files so that every file name is unique.
+If conflicts are found, click **Resolve Conflicts**. The extra copies are renamed with a short hash suffix so every file name becomes unique, for example `my_lora-a3f7.safetensors` (keeps the first copy, renames the rest).
 
-> **Important:** this operation renames files on disk. If you use the legacy syntax format in existing workflows, references to the renamed files may need to be updated.
+> **Important:** this operation renames files on disk. If you use the legacy syntax format in existing workflows, references to the renamed files may need to be updated. If you later want to remove these hash suffixes, see the [Restore Suffixed Filenames script](./Restore-Suffixed-Filenames-Script).
 
 When **Full path syntax** is active, this check reports OK automatically, because duplicate names across folders are no longer ambiguous.
 
