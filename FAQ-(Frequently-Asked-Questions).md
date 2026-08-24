@@ -110,3 +110,14 @@ When set, LoRA Manager stores `settings.json`, cache, wildcards, and backups ins
 **A:** When using the legacy (A1111) LoRA syntax format, LoRA tags reference models by file name only, so file names must be unique across all subfolders of your LoRA directory.
 
 You can either switch to full path syntax, or use the Doctor's conflict resolver to rename the duplicates. See [LoRA Syntax and Duplicate Filenames](./LoRA-Syntax-and-Duplicate-Filenames) for details.
+
+---
+
+### Q: Can I disable the tag autocomplete in the Prompt (LoraManager) node?
+
+**A:** Yes, you can turn it off in either of these ways:
+
+1. **Use a command in the node** - type `/noautocomplete` in the prompt field. Just typing `/no` is enough for it to appear in the suggestions; select it to turn autocomplete off.
+2. **Disable it in settings** - go to **ComfyUI Settings → Lora Manager**, find **Enable Tag Autocomplete in Prompt Nodes**, and turn it off.
+
+Both methods control the same setting, so either one works. Slash commands like `/character`, `/artist`, or `/emb` still work even when tag autocomplete is disabled.
