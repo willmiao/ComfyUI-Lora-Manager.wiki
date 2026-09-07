@@ -93,15 +93,31 @@ ComfyUI/models/loras/recipes/
 
 ### Q: I run multiple ComfyUI instances with different model directories. Do they share LoRA Manager settings?
 
-**A:** Yes — when Portable Mode is off (the default), all instances share the same cache and settings (`~/.config/ComfyUI-LoRA-Manager/` on Linux). This means one instance may show models from another instance's directories until you manually refresh the model list.
+**A:** Yes. With Portable Mode off (the default), all instances share the same cache and settings. On Linux that is `~/.config/ComfyUI-LoRA-Manager/`, on Windows `%APPDATA%\ComfyUI-LoRA-Manager`. This means one instance may show models from another instance's directories until you manually refresh the model list.
 
-To isolate settings per instance, run each instance with this environment variable:
+To isolate them, pick one of these options:
 
-```bash
-LORA_MANAGER_PORTABLE=1 python main.py --port 8188
+**Option 1: Portable Mode (simplest).** Run each instance once with the environment variable set, for example in a Windows launch .bat:
+
+```bat
+set LORA_MANAGER_PORTABLE=1
+..\python_embeded\python.exe -s ComfyUI\main.py --port 8188
 ```
 
-When set, LoRA Manager stores `settings.json`, cache, wildcards, and backups inside the plugin's own repository directory instead of the shared user configuration folder. It also enables Portable Mode in the configuration file, so the setting persists — you only need the environment variable once.
+When set, LoRA Manager stores `settings.json`, cache, wildcards and backups inside the plugin's own repository directory instead of the shared user configuration folder. It also writes `use_portable_settings: true` into that settings.json, so the mode persists and you only need the variable once. Each install keeps its own database and settings.
+
+**Option 2: Pin a settings directory per instance.** Set a different `LORA_MANAGER_SETTINGS_DIR` in each launch script. This works in both ComfyUI plugin mode and standalone mode:
+
+```bat
+set LORA_MANAGER_SETTINGS_DIR=C:\lm-data
+..\python_embeded\python.exe -s ComfyUI\main.py --port 8188
+```
+
+settings.json, cache/, wildcards/, backups/, logs/ and stats/ all resolve under that directory, and the override takes precedence over Portable Mode and the platform config folder. (Standalone mode also accepts `--settings-path <DIR>`, which does exactly the same.)
+
+Notes:
+- After switching, check in LoRA Manager Settings that each instance's model root folders point at its own models directories.
+- If you run both instances at the same time, give them different ports, for example `--port 8188` and `--port 8189`.
 
 ***
 
