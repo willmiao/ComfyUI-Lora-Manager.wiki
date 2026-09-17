@@ -89,6 +89,14 @@ ComfyUI/models/loras/recipes/
 
 **Migrated ComfyUI and can't find your recipes?** Look for the `recipes/` folder under the LoRA root in your old ComfyUI installation, then copy the entire folder to the corresponding LoRA root in your new setup. If you were using a custom path, make sure that path still exists and is correctly set in your new environment.
 
+**Recipes disappeared after you changed libraries or instances?** Nothing was deleted in that case. The Recipes Storage Path is stored **per library**, so if the library you are now on has no path of its own, LoRA Manager falls back to the `recipes/` folder under the first LoRA root (alphabetically) and finds nothing there. To recover:
+
+1. Switch back to the library that has your original Recipes Storage Path, or set the correct path again in **Settings → Recipes Storage Path**.
+2. Restart ComfyUI, or use **Rebuild Cache** on the Recipes page (the caret ▾ next to **Refresh**), to rescan the folder.
+3. To confirm which folder was scanned, look for the `Recipe scan directory: <path>` line in the backend log at startup.
+
+If the scan finds nothing while the stored cache still holds your recipes, LoRA Manager deliberately keeps that cache instead of overwriting it, and logs `Recipe cache prune skipped: ...`. That is a safety net, not an error — it means your data is still recoverable once the folder is back in place.
+
 ---
 
 ### Q: I run multiple ComfyUI instances with different model directories. Do they share LoRA Manager settings?
@@ -106,6 +114,17 @@ set LORA_MANAGER_PORTABLE=1
 
 When set, LoRA Manager stores `settings.json`, cache, wildcards and backups inside the plugin's own repository directory instead of the shared user configuration folder. It also writes `use_portable_settings: true` into that settings.json, so the mode persists and you only need the variable once. Each install keeps its own database and settings.
 
+> **Heads up:** because the flag is written into the plugin's own `settings.json`, it applies to **every** instance that runs from that same plugin folder — not just the one you launched with the variable. If you share one ComfyUI install, use Option 2 instead.
+
+**To go back to the shared settings directory**, set the variable to `0` for one run. This clears the persisted flag, so later runs without the variable stay shared:
+
+```bat
+set LORA_MANAGER_PORTABLE=0
+..\python_embeded\python.exe -s ComfyUI\main.py --port 8188
+```
+
+After that first run you can remove the line again.
+
 **Option 2: Pin a settings directory per instance.** Set a different `LORA_MANAGER_SETTINGS_DIR` in each launch script. This works in both ComfyUI plugin mode and standalone mode:
 
 ```bat
@@ -117,6 +136,7 @@ settings.json, cache/, wildcards/, backups/, logs/ and stats/ all resolve under 
 
 Notes:
 - After switching, check in LoRA Manager Settings that each instance's model root folders point at its own models directories.
+- **Also check the Recipes Storage Path.** Like the model root folders, it is stored **per library**, so switching to a library that has no path of its own quietly falls back to the `recipes/` folder under the first LoRA root (alphabetically). If your recipes look empty after a switch, they are probably still in the library you were using before — see the entry above, **"Where are my recipes stored on disk?"**. When you are seeing no recipes, the backend log also prints a `Recipe scan directory: <path>` line at startup that tells you which folder was actually scanned.
 - If you run both instances at the same time, give them different ports, for example `--port 8188` and `--port 8189`.
 
 ***
