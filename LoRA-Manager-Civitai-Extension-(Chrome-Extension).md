@@ -56,8 +56,8 @@ I understand concerns around browser extensions and privacy, and I want to be fu
   It does **not collect, transmit, or store any personal or usage data**.  
   No browsing history, no user IDs, no analytics, no hidden trackers.
 
-- **Local-Only Model Detection**  
-  Model detection and LoRA Manager communication all happen **locally** within your browser, directly interacting with your local LoRA Manager backend.
+- **Local-Only Model Detection by Default**  
+  Model detection and LoRA Manager communication happen **locally** within your browser, directly interacting with your local LoRA Manager backend at `127.0.0.1`. If your backend runs on another machine, you can enter its address in the settings — the browser will then ask your permission for **that specific address only**, nothing else. See [Connecting to a Remote LoRA Manager](#connecting-to-a-remote-lora-manager).
 
 I value your trust and are committed to keeping your local setup private and secure. If you have any questions, feel free to reach out!
 
@@ -133,12 +133,14 @@ The previous YAML path mapping file will be deprecated—settings will now be un
 
 ---
 
-## Backend Port Configuration
+## Backend Address Configuration
 
-If your **ComfyUI** or **LoRA Manager** backend is running on a port **other than the default 8188**, you must configure the backend port in the extension's settings.
+If your **ComfyUI** or **LoRA Manager** backend is running on a port **other than the default 8188**, open the extension settings, update the **LoRA Manager Address** field, and click **Apply**.
 
-After correctly setting and saving the port, you'll see in the extension's header area:  
-- A **Healthy** status with the tooltip:  `Connected to LoRA Manager on port xxxx`
+The field accepts `host:port` (e.g. `192.168.1.10:8188`). A bare number is treated as a port on `127.0.0.1`, so entering just a port behaves exactly as before.
+
+After correctly setting and saving the address, you'll see in the extension's header area:  
+- A **Healthy** status with the tooltip:  `Connected to Lora Manager at xxxx`
 
 
 ---
@@ -147,15 +149,19 @@ After correctly setting and saving the port, you'll see in the extension's heade
 
 ### Connecting to a Remote LoRA Manager
 
-If your LoRA Manager is running on another computer, you can still connect from your browser using port forwarding.
+If your LoRA Manager runs on another computer (for example a dedicated GPU box on your LAN), you can now enter its address directly:
 
-> **Why can't you set a remote IP directly?**
->
-> For privacy and security, the extension only requests access to `http://127.0.0.1/*`. Supporting remote IPs would require much broader permissions, which may be rejected by browser stores and could raise user concerns.
+1. Open the extension settings and set **LoRA Manager Address** to `host:port`, e.g. `192.168.1.10:8188` or `comfy.lan:8188`.
+2. Click **Apply**. The browser asks for permission to access that specific host (`http://<host>/*`, covering any port on it). Allow it.
+3. The status indicator should turn green: `Connected to Lora Manager at 192.168.1.10:8188`.
 
-**Solution: Port Forwarding**
+The permission is granted per host and only when you enter a remote address — the extension requests no broad network access at install time, and the default remains `127.0.0.1:8188`.
 
-Both options below forward a local port to the remote LoRA Manager, so the extension keeps connecting to `127.0.0.1:8188` as usual.
+> **Security note:** the LoRA Manager API is plain HTTP without authentication. Only point the extension at machines on a network you trust (e.g. your own LAN).
+
+**Alternative: Port Forwarding**
+
+Port forwarding still works, and remains a good choice if you want the traffic encrypted and authenticated (SSH) or you're on an older extension version. Both options below forward a local port to the remote LoRA Manager, so the extension keeps connecting to `127.0.0.1:8188` as usual.
 
 **Option 1: SSH tunnel (recommended)**
 
