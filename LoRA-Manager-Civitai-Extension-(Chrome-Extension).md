@@ -153,18 +153,37 @@ If your LoRA Manager is running on another computer, you can still connect from 
 >
 > For privacy and security, the extension only requests access to `http://127.0.0.1/*`. Supporting remote IPs would require much broader permissions, which may be rejected by browser stores and could raise user concerns.
 
-**Solution: Port Forwarding with `socat`**
+**Solution: Port Forwarding**
+
+Both options below forward a local port to the remote LoRA Manager, so the extension keeps connecting to `127.0.0.1:8188` as usual.
+
+**Option 1: SSH tunnel (recommended)**
 
 On your browser computer, run:
 
-`socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188`
+```
+ssh -N -T -L 127.0.0.1:8188:127.0.0.1:8188 user@REMOTE.HOST
+```
+
+- Replace `user@REMOTE.HOST` with your SSH login on the machine running LoRA Manager.
+- The first `8188` is the local port the extension uses. The second `8188` is LoRA Manager's port on the remote machine; change it if LoRA Manager runs on a different port.
+- `-N` skips the remote command and `-T` disables the terminal. Once the tunnel works, add `-f` to run it in the background.
+- This assumes you can already SSH into the remote machine. SSH encrypts and authenticates the traffic.
+
+**Option 2: `socat`**
+
+Alternatively, install [`socat`](https://www.dest-unreach.org/socat/) on the browser computer and run:
+
+```
+socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188
+```
 
 - Replace `REMOTE.IP.ADDRESS.HERE` with the IP of the machine running LoRA Manager.
 - Adjust the port if needed.
 
-This lets the extension connect to `127.0.0.1:8188` as usual, with traffic forwarded to your remote server.
+Either way, the extension connects to `127.0.0.1:8188` as usual, with traffic forwarded to your remote server.
 
-_Thanks to user **Temikus** for sharing this solution!_
+_Thanks to user **Temikus** for sharing the `socat` solution!_
 
 ---
 
