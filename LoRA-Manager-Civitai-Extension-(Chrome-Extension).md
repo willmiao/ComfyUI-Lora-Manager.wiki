@@ -159,6 +159,12 @@ The permission is granted per host and only when you enter a remote address — 
 
 > **Security note:** the LoRA Manager API is plain HTTP without authentication. Only point the extension at machines on a network you trust (e.g. your own LAN).
 
+**HTTPS (TLS / mTLS via reverse proxy)**
+
+If you front the backend with a TLS-terminating reverse proxy (nginx, Caddy, Traefik, ...), enter the https address instead: `https://comfy.lan` (port defaults to `443`) or `https://comfy.lan:8443`. The proxy terminates TLS and forwards plain HTTP to LoRA Manager on the backend host.
+
+This also covers **mTLS**: configure the proxy to require a client certificate, import the client certificate into your browser, then open `https://<host>:<port>/` in a browser tab **once** and pick the certificate when prompted. The certificate picker only appears for tab requests, not for the extension's background requests — but the browser caches your choice per host:port, and the extension reuses it silently from then on. The proxy's server certificate must be trusted by the browser (install your own CA, or use a publicly trusted certificate).
+
 **Alternative: Port Forwarding**
 
 Port forwarding still works, and remains a good choice if you want the traffic encrypted and authenticated (SSH) or you're on an older extension version. Both options below forward a local port to the remote LoRA Manager, so the extension keeps connecting to `127.0.0.1:8188` as usual.
