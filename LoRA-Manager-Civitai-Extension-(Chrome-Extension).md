@@ -149,51 +149,27 @@ After correctly setting and saving the address, you'll see in the extension's he
 
 ### Connecting to a Remote LoRA Manager
 
-If your LoRA Manager runs on another computer (for example a dedicated GPU box on your LAN), you can now enter its address directly:
+**Direct connection (extension v0.7.1+)**
 
-1. Open the extension settings and set **LoRA Manager Address** to `host:port`, e.g. `192.168.1.10:8188` or `comfy.lan:8188`.
-2. Click **Apply**. The browser asks for permission to access that specific host (`http://<host>/*`, covering any port on it). Allow it.
-3. The status indicator should turn green: `Connected to Lora Manager at 192.168.1.10:8188`.
+If LoRA Manager runs on another machine — a GPU box on your LAN, or a cloud GPU instance:
 
-The permission is granted per host and only when you enter a remote address — the extension requests no broad network access at install time, and the default remains `127.0.0.1:8188`.
+1. Settings → **LoRA Manager Address** → enter `host:port`, e.g. `192.168.1.10:8188` or `comfy.lan:8188`; on a cloud service, use its HTTPS proxy address, e.g. RunPod's `https://<pod-id>-8188.proxy.runpod.net`.
+2. Click **Apply** and allow the browser's permission request for that host.
+3. The status indicator turns green: `Connected to Lora Manager at 192.168.1.10:8188`.
 
-> **Security note:** the LoRA Manager API is plain HTTP without authentication. Only point the extension at machines on a network you trust (e.g. your own LAN).
+> **Security note:** the LoRA Manager API is plain HTTP without authentication — only use direct connections on networks you trust. A cloud proxy URL is reachable from the public internet and is not authentication, so treat it like a secret. For a hardened setup, front the backend with a TLS-terminating reverse proxy (nginx, Caddy, Traefik, …) and use an `https://` address (`https://comfy.lan`, port defaults to `443`). The proxy can also enforce **mTLS**: import the client certificate into your browser, open `https://<host>:<port>/` in a tab once, and pick the certificate when prompted (the prompt only appears for tab requests). The browser then caches the choice and the extension reuses it silently. The proxy's server certificate must be trusted by the browser (install your CA, or use a publicly trusted certificate).
 
-**HTTPS (TLS / mTLS via reverse proxy)**
+**Port forwarding (pre-v0.7.1)**
 
-If you front the backend with a TLS-terminating reverse proxy (nginx, Caddy, Traefik, ...), enter the https address instead: `https://comfy.lan` (port defaults to `443`) or `https://comfy.lan:8443`. The proxy terminates TLS and forwards plain HTTP to LoRA Manager on the backend host.
-
-This also covers **mTLS**: configure the proxy to require a client certificate, import the client certificate into your browser, then open `https://<host>:<port>/` in a browser tab **once** and pick the certificate when prompted. The certificate picker only appears for tab requests, not for the extension's background requests — but the browser caches your choice per host:port, and the extension reuses it silently from then on. The proxy's server certificate must be trusted by the browser (install your own CA, or use a publicly trusted certificate).
-
-**Alternative: Port Forwarding**
-
-Port forwarding still works, and remains a good choice if you want the traffic encrypted and authenticated (SSH) or you're on an older extension version. Both options below forward a local port to the remote LoRA Manager, so the extension keeps connecting to `127.0.0.1:8188` as usual.
-
-**Option 1: SSH tunnel (recommended)**
-
-On your browser computer, run:
+Before v0.7.1 the extension only connects to `127.0.0.1`. On your browser computer, forward a local port to the remote LoRA Manager:
 
 ```
 ssh -N -T -L 127.0.0.1:8188:127.0.0.1:8188 user@REMOTE.HOST
 ```
 
-- Replace `user@REMOTE.HOST` with your SSH login on the machine running LoRA Manager.
-- The first `8188` is the local port the extension uses. The second `8188` is LoRA Manager's port on the remote machine; change it if LoRA Manager runs on a different port.
-- `-N` skips the remote command and `-T` disables the terminal. Once the tunnel works, add `-f` to run it in the background.
-- This assumes you can already SSH into the remote machine. SSH encrypts and authenticates the traffic.
+The first `8188` is the local port the extension uses; the second is LoRA Manager's port on the remote machine. Once the tunnel works, add `-f` to run it in the background.
 
-**Option 2: `socat`**
-
-Alternatively, install [`socat`](https://www.dest-unreach.org/socat/) on the browser computer and run:
-
-```
-socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188
-```
-
-- Replace `REMOTE.IP.ADDRESS.HERE` with the IP of the machine running LoRA Manager.
-- Adjust the port if needed.
-
-Either way, the extension connects to `127.0.0.1:8188` as usual, with traffic forwarded to your remote server.
+Or with [`socat`](https://www.dest-unreach.org/socat/): `socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188`
 
 _Thanks to user **Temikus** for sharing the `socat` solution!_
 
