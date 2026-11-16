@@ -18,11 +18,11 @@ A new installation receives a **7-day full-feature trial**. Continued use after 
 
 ## Connect to LoRA Manager
 
-Open the extension settings and configure the backend address.
+Open the extension settings, update **LoRA Manager Address**, and click **Apply**.
 
 - A bare port such as `8188` connects to `127.0.0.1` on that port.
-- `host:port` connects to another host on your network.
-- `https://host[:port]` supports an HTTPS reverse proxy, including setups that require their own authentication layer.
+- `host:port` connects to another host on your network, for example `192.168.1.10:8188` or `comfy.lan:8188`.
+- `https://host[:port]` supports an HTTPS reverse proxy, including setups that require their own authentication layer. For example, a cloud provider may expose an address such as `https://<pod-id>-8188.proxy.runpod.net`.
 
 For a non-loopback host, the browser requests permission to contact that host when you save the address. If you deny the permission, the extension cannot connect to it.
 
