@@ -1,154 +1,128 @@
-# 总览
+# LM Civitai 浏览器扩展
 
-**LoRA Manager 浏览器插件**，旨在与 [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) 完美集成，让你在浏览 [Civitai](https://civitai.com) 时获得最佳的体验。
+**LM Civitai Extension** 将 Civitai、CivArchive 与你的 LoRA Manager 后端连接起来，在支持的页面上提供库内状态、下载、Recipe 导入和 Workflow 下载入口。
 
-通过这款插件，你可以：
-
-✅ 立即查看哪些模型已存在于本地库中  
-✅ 一键下载新模型  
-✅ 使用下载队列和并行下载高效管理任务  
-✅ 自动将下载的模型按照你的自定义规则整理入库  
+扩展是可选组件；核心 LoRA Manager 应用和 ComfyUI 自定义节点不依赖扩展。
 
 ![Civitai 模型页](./wiki-images/civitai-models-page.png)
 
-**最新更新：**  
-现已支持在 [CivArchive](https://civarchive.com/)（原 CivitaiArchive）网站上浏览并显示模型状态。
+## 安装
 
-![CivArchive 模型页](./wiki-images/civarchive-models-page.png)
+| 浏览器 | 安装方式 |
+| --- | --- |
+| Google Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm) |
+| Microsoft Edge、Brave、Opera | 通过浏览器的 Chrome 扩展兼容机制安装 Chrome Web Store 版本 |
+| Firefox | [经 Mozilla 审核的 XPI](https://github.com/willmiao/lm-civitai-extension-firefox/releases/latest/download/extension.xpi) |
 
----
+新安装可获得 **7 天全功能试用**。试用期结束后，需要有效的 Supporter 许可证才能继续使用。月度支持者和符合条件的一次性捐赠者可按支持计划获得许可证。
 
-# 安装指南
+## 连接 LoRA Manager
 
-## 支持的浏览器与安装方式
+在扩展设置中配置后端地址：
 
-| 浏览器              | 安装方式                                                                 |
-|----------------------|--------------------------------------------------------------------------|
-| **Google Chrome**    | [Chrome Web Store 安装链接](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm?utm_source=item-share-cb) |
-| **Microsoft Edge**   | 通过 Chrome Web Store 安装（完全兼容）                                   |
-| **Brave 浏览器**     | 通过 Chrome Web Store 安装（兼容）                                       |
-| **Opera**            | 通过 Chrome Web Store 安装（兼容）                                       |
-| **Firefox**          | [📦 下载并安装 Firefox 版扩展（已通过 Mozilla 审核）](https://github.com/willmiao/lm-civitai-extension-firefox/releases/latest/download/extension.xpi) |
+- 只填写 `8188` 等端口号时，连接本机 `127.0.0.1` 的对应端口。
+- 填写 `host:port` 可连接局域网或其他主机。
+- 填写 `https://host[:port]` 可连接 HTTPS 反向代理，并可配合代理自身的认证机制。
 
-> 💡 提示：在 Edge、Brave 等浏览器中，如无法直接安装，请在打开 Chrome 扩展商店页面后点击「获取扩展」，再允许「来自其他商店的扩展」，即可正常添加。
+首次保存非本机地址时，浏览器会请求访问该主机的权限。拒绝授权后，扩展无法连接该地址。
 
----
+连接正常时，扩展状态会显示已连接的后端。LoRA Manager 服务必须正在运行，并且运行浏览器的设备能够访问该服务。
 
-# 使用说明
+如需加固，可在后端前部署 nginx、Caddy、Traefik 等 TLS 终结反向代理，并使用 `https://` 地址。代理还可以强制 **mTLS**：将客户端证书导入浏览器，在浏览器标签页中打开一次 `https://<host>:<port>/`，并在提示时选择证书。随后浏览器可在扩展请求中复用该选择。代理的服务端证书必须受到浏览器信任。
 
-安装完成后，你将自动获得 **7 天完整体验试用期**，可使用全部功能。
+旧版扩展若仅支持本机地址，可以使用本地隧道。如果不希望直接暴露后端，SSH 端口转发在当前版本中仍然有用：
 
-当插件正确安装并验证许可证后：
-
-- 打开 **Civitai**，你将看到模型卡片上新增的视觉标记：
-  - ✅ 表示该模型已存在于你的本地库中  
-  - ⬇️ 表示可以一键下载的模型版本  
-
-点击下载按钮即可将该模型添加至下载队列。  
-同时支持最多 **5 个模型并行下载**。
-
-### 标记将出现在以下页面中：
-
-- 首页推荐模型  
-- 模型浏览页  
-- 创作者主页（若创作者公开模型）  
-- 模型详情页的推荐资源区  
-
-### 模型版本页的按钮说明
-
-在模型详情页中，每个版本按钮旁都会显示是否已在本地存在。  
-点击下载按钮时，会弹出下拉选项：
-
-- 通过 **LoRA Manager** 下载  
-- 通过 **浏览器原生下载**  
-
-你可勾选「记住我的选择」，稍后可在扩展设置中修改。
-
-![模型页示例](./wiki-images/civitai-model-page.png)
-
-### 新增：图片页资源标记（2025-08-05）
-
-现在图片页中的「使用资源」部分也会显示是否已在本地库中。  
-即将上线：「一键导入图片为配方」功能。
-
-![图片页示例](./wiki-images/civitai-image-page.jpg)
-
----
-
-# 模型下载位置与设置说明
-
-要使用**一键下载功能**，请先在 LoRA Manager 中配置：
-
-- **默认 LoRA 根目录**  
-- **默认 Checkpoint 根目录**
-
-配置完成后，下载的模型将自动存放至：
-
-```
-<Default_Models_Root>/<Base_Model>/<First_Tag>
+```bash
+ssh -N -T -L 127.0.0.1:8188:127.0.0.1:8188 用户名@远程主机
 ```
 
+第一个 `8188` 是扩展连接的本地端口；第二个是远程机器上的 LoRA Manager 端口。确认隧道可用后，可添加 `-f` 让 SSH 在后台运行。
 
-### 路径自定义更新（2025-07-21）
+也可以使用 [`socat`](https://www.dest-unreach.org/socat/)：
 
-夜间版本新增了默认路径自定义功能，  
-你可在设置中调整模型的保存位置，下载路径与 LM 完全一致。
-
-![路径自定义示例](./wiki-images/default-path-customization.png)
-
----
-
-# 后端端口配置
-
-如果你的 **ComfyUI 或 LoRA Manager** 后端使用的端口不是默认的 **8188**，  
-请在扩展设置中修改对应端口。
-
-配置完成后，扩展顶部会显示：
-
-> ✅ 已连接到 LoRA Manager（端口 xxxx）
-
----
-
-# 进阶用法
-
-## 连接远程 LoRA Manager
-
-如果 LoRA Manager 运行在另一台设备上，可通过端口转发实现连接。
-
-> 为什么不能直接设置远程 IP？  
->  
-> 出于隐私与安全考虑，扩展仅申请访问 `http://127.0.0.1/*`。  
-> 若允许远程地址，将需要更广泛权限，可能被商店拒绝。
-
-**解决方案：使用 `socat` 端口转发**
-
-在运行浏览器的电脑上执行以下命令：
-
-```
+```bash
 socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:远程IP地址:8188
 ```
 
+感谢 **Temikus** 分享 `socat` 方案。
 
-- 将 `远程IP地址` 替换为 LoRA Manager 所在机器的 IP  
-- 如端口不同，请相应调整
+## 模型状态与下载
 
-这样扩展依然连接本地 `127.0.0.1:8188`，  
-流量则自动转发到远程主机。
+在支持的 Civitai、CivArchive 页面中，扩展可以显示：
 
-> 感谢用户 **Temikus** 提供此方案！
+- 模型或版本是否已存在于 LoRA Manager 库中。
+- 由 LoRA Manager 管理的排队、暂停、下载进度和已入库状态。
+- 模型页及支持的模型卡片上的 **Download via LM** 按钮。
+- 版本和文件选择；支持时可选择一个版本的多个文件。
 
----
+已在库中或已排队/下载的文件会显示状态，并在可选时避免重复加入队列。下载队列支持并行任务，并可在浏览器重启后恢复。
 
-# 开发路线图
+CivitAI 对兼容队列触发限流时，扩展可在冷却期间自动暂停，之后自动恢复。这需要 LoRA Manager 后端提供结构化的限流响应。
 
-该扩展将与 **LoRA Manager** 持续同步更新，  
-计划新增功能包括：
+## Required Components 批量下载
 
-- [x] 支持更多模型类型（如 embeddings）  
-- [ ] 一键导入配方（Recipe Import）  
-- [x] 图片页「使用资源」区显示本地状态  
-- [x] 一键自动整理模型  
+在支持的模型版本中，Required Components 区域的 **Download All via LM** 可将关联组件和捆绑文件加入队列。
 
-**更多功能计划中，感谢持续支持！**
+VAE、Text Encoder 等组件需要兼容的 LoRA Manager 后端，并启用、配置对应的 Other Models 目录。详见[模型库](./Model-Library)。
 
----
+## 创作者页批量下载
+
+支持的创作者页面可批量加入下载队列。可通过 Civitai 分类和标签 include/exclude 条件筛选需要下载的模型。
+
+## 隐藏已入库模型
+
+在扩展设置中启用 **Hide models already in library (Beta)**，或使用快捷键：
+
+- Windows/Linux：**Ctrl+Shift+H**
+- macOS：**Command+Shift+H**
+
+## 图片资源与 Recipe
+
+支持的图片页面会在 Resources Used 区域显示引用资源的库内状态。
+
+扩展可以：
+
+- 将图片导入为 LoRA Manager Recipe。
+- 将图片引用的缺失 LoRA、Checkpoint 和支持的 Other Models 加入下载队列。
+- 在公开图片元数据不完整时，利用页面 generation data 改进 Recipe 导入和重新导入。
+
+详见 [Recipe 指南](./Recipes-Feature-Tutorial-–-ComfyUI-LoRA-Manager)。
+
+![Civitai 图片页](./wiki-images/civitai-image-page.jpg)
+
+## Workflow 下载
+
+支持的模型卡片、模型页和图片资源可将 Civitai、CivArchive Workflow 下载到 LoRA Manager 的 Workflow Library。
+
+需要满足：
+
+- LoRA Manager 1.2.8 或更新版本，或兼容的更新后端。
+- 已启用 **Workflow Management**。
+- 已配置 **Workflow Library Folder**。
+
+详见 [Workflow Library](./Workflow-Library)。
+
+## 下载整理规则
+
+扩展将下载任务交给 LoRA Manager，由后者应用默认根目录、Download Root Rules、路径模板和文件名模板。
+
+这些规则统一在 LoRA Manager 中配置，不再需要为扩展维护单独的路径映射文件。详见[下载与整理模型](./Downloading-and-Organizing-Models)。
+
+## 隐私与安全
+
+扩展会与以下服务通信：
+
+- 你访问的 Civitai、CivArchive 页面及其所需服务。
+- 你配置的本地或远程 LoRA Manager 后端。
+- 用于许可证验证的 `https://willmiao.shop`。
+
+扩展不包含分析或广告追踪器。远程后端访问使用浏览器主机权限，由你批准扩展可以联系的主机。
+
+请仔细检查浏览器权限提示，在不可信网络上使用 HTTPS，不要将未加保护的 LoRA Manager 后端直接暴露到公网。
+
+## 获取帮助
+
+- [常见问题](./FAQ-(Frequently-Asked-Questions))
+- [故障排查](./Troubleshooting-Tips)
+- [扩展发布记录](https://github.com/willmiao/lm-civitai-extension-firefox/releases)
+- [English guide](./LoRA-Manager-Civitai-Extension-(Chrome-Extension))

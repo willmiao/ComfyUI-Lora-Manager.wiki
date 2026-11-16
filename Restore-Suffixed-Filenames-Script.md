@@ -27,7 +27,7 @@ The script scans all model folders configured in LoRA Manager settings (loras, c
 
 ## After Restoring
 
-Run **Rebuild Cache** in the LoRA Manager Doctor panel to refresh the model cache.
+Run **Refresh** on each affected library page so LoRA Manager can reconcile the renamed files and sidecars. Use **Rebuild Cache** only if the affected category still looks inconsistent after Refresh.
 
 ## Source
 

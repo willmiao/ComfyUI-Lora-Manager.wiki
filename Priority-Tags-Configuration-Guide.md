@@ -33,7 +33,7 @@ When your path template contains `{first_tag}`, the app picks a folder name base
 
 ### Example
 
-With a template like `/{model_type}/{first_tag}` and the priority entry list `character(char|chars), style(anime|toon)`:
+With a template like `{base_model}/{first_tag}` and the priority entry list `character(char|chars), style(anime|toon)`:
 
 | Model Tags | Folder Name | Why |
 | --- | --- | --- |

@@ -1,183 +1,128 @@
-## Overview
+# LM Civitai Extension
 
-The **LoRA Manager Civitai Extension** is a Browser extension designed to work seamlessly with [LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) to significantly enhance your browsing experience on [Civitai](https://civitai.com). With this extension, you can:
+The **LM Civitai Extension** connects Civitai and CivArchive to your LoRA Manager backend. It adds library status, download controls, recipe import, and workflow download actions to supported pages.
 
-✅ Instantly see which models are already present in your local library  
-✅ Download new models with a single click  
-✅ Manage downloads efficiently with queue and parallel download support  
-✅ Keep your downloaded models automatically organized according to your custom settings    
+The extension is optional. The core LoRA Manager application and custom nodes do not require it.
 
-![Civitai Models page](./wiki-images/civitai-models-page.png) 
-
-**Update:** It now also supports browsing on [CivArchive](https://civarchive.com/) (formerly CivitaiArchive). 
-
-![CivArchive Models page](./wiki-images/civarchive-models-page.png)  
-
----
-
-## Why Supporter Access?
-
-LoRA Manager is built with love for the Stable Diffusion and ComfyUI communities. Your support makes it possible for me to keep improving and maintaining the tool full-time.
-
-Supporter-exclusive features help ensure the long-term sustainability of LoRA Manager, allowing continuous updates, new features, and better performance for everyone.
-
-Every contribution directly fuels development and keeps the core LoRA Manager free and open-source. In addition to monthly supporters, one-time donation supporters will also receive a license key, with the duration scaling according to the contribution amount. Thank you for helping keep this project alive and growing. ❤️
-
-
----
+![Civitai Models page](./wiki-images/civitai-models-page.png)
 
 ## Installation
 
-### Supported Browsers & Installation Methods
+| Browser | Installation |
+| --- | --- |
+| Google Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm) |
+| Microsoft Edge, Brave, Opera | Install the Chrome Web Store version using the browser's Chrome-extension compatibility |
+| Firefox | [Mozilla-reviewed XPI](https://github.com/willmiao/lm-civitai-extension-firefox/releases/latest/download/extension.xpi) |
 
-| Browser            | Installation Method                                                                 |
-|--------------------|-------------------------------------------------------------------------------------|
-| **Google Chrome**   | [Chrome Web Store link](https://chromewebstore.google.com/detail/capigligggeijgmocnaflanlbghnamgm?utm_source=item-share-cb) |
-| **Microsoft Edge**  | Install via Chrome Web Store (compatible)                                          |
-| **Brave Browser**   | Install via Chrome Web Store (compatible)                                          |
-| **Opera**           | Install via Chrome Web Store (compatible)                                          |
-| **Firefox**         | <div id="firefox-install" class="install-ok"><a href="https://github.com/willmiao/lm-civitai-extension-firefox/releases/latest/download/extension.xpi">📦 Install Firefox Extension (reviewed and verified by Mozilla)</a></div>             |
+A new installation receives a **7-day full-feature trial**. Continued use after the trial requires a valid Supporter license. Monthly supporters and eligible one-time donors receive license access according to the support program.
 
-For non-Chrome browsers (e.g., Microsoft Edge), you can typically install extensions from the Chrome Web Store by following these steps: open the extension’s Chrome Web Store page, click 'Get extension', then click 'Allow' when prompted to enable installations from other stores, and finally click 'Add extension' to complete the installation.
+## Connect to LoRA Manager
 
----
+Open the extension settings and configure the backend address.
 
-## Privacy & Security
+- A bare port such as `8188` connects to `127.0.0.1` on that port.
+- `host:port` connects to another host on your network.
+- `https://host[:port]` supports an HTTPS reverse proxy, including setups that require their own authentication layer.
 
-I understand concerns around browser extensions and privacy, and I want to be fully transparent about how the **LM Civitai Extension** works:
+For a non-loopback host, the browser requests permission to contact that host when you save the address. If you deny the permission, the extension cannot connect to it.
 
-- **Reviewed and Verified**  
-  This extension has been **manually reviewed and approved by the Chrome Web Store**. The Firefox version uses the **exact same code** (only the packaging format differs) and has passed **Mozilla’s Add-on review**.
+A healthy connection shows the configured backend in the extension status. The LoRA Manager server must be running and reachable from the browser machine.
 
-- **Minimal Network Access**  
-  The only external server this extension connects to is:  
-  **`https://willmiao.shop`** — used solely for **license validation**.
+For a hardened setup, front the backend with a TLS-terminating reverse proxy such as nginx, Caddy, or Traefik and use an `https://` address. The proxy can also enforce **mTLS**: import the client certificate into your browser, open `https://<host>:<port>/` in a browser tab once, and select the certificate when prompted. The browser can then reuse that choice for extension requests. The proxy's server certificate must be trusted by the browser.
 
-  It does **not collect, transmit, or store any personal or usage data**.  
-  No browsing history, no user IDs, no analytics, no hidden trackers.
+Older extension versions that only support loopback addresses can use a local tunnel. SSH forwarding also remains useful when you do not want to expose the backend directly:
 
-- **Local-Only Model Detection**  
-  Model detection and LoRA Manager communication all happen **locally** within your browser, directly interacting with your local LoRA Manager backend.
+```bash
+ssh -N -T -L 127.0.0.1:8188:127.0.0.1:8188 user@REMOTE.HOST
+```
 
-I value your trust and are committed to keeping your local setup private and secure. If you have any questions, feel free to reach out!
+The first `8188` is the local port used by the extension; the second is LoRA Manager's port on the remote machine. Add `-f` after verifying the tunnel if you want SSH to run in the background.
 
----
+Alternatively, use [`socat`](https://www.dest-unreach.org/socat/):
 
-## How to Use
+```bash
+socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188
+```
 
-After installing the extension, you'll automatically receive a **7-day trial** to explore all features.
+Thanks to **Temikus** for sharing the `socat` solution.
 
-When the extension is correctly installed and your license is valid:
+## Model status and downloads
 
-- Open **Civitai**, and you'll see visual indicators added by the extension on model cards, showing:
-  - ✅ Models already present in your local library  
-  - ⬇️ A download button for models not in your library  
+On supported Civitai and CivArchive pages, the extension can show:
 
-Clicking the download button adds the corresponding model version to the download queue, waiting to be downloaded. You can set up to **5 models to download simultaneously**.
+- Whether a model or version is already in your LoRA Manager library.
+- Queue, pause, download progress, and completed status for managed downloads.
+- A **Download via LM** action on model pages and supported model cards.
+- Version and file selection, including multiple files where available.
 
-### Visual Indicators Appear On:
+Files already in the library or already queued are marked and excluded from duplicate selection where possible. The queue supports parallel downloads and persists its state across browser restarts.
 
-- **Home Page** — Featured models  
-- **Models Page**  
-- **Creator Profiles** — If the creator has set their models to be visible  
-- **Recommended Resources** — On individual model pages  
+When CivitAI rate-limits a compatible queue, the extension can pause during the cooldown and resume afterward. This requires a LoRA Manager backend that provides structured rate-limit responses.
 
-### Version Buttons on Model Pages
+## Required Components
 
-On a specific model page, visual indicators also appear on version buttons, showing which versions are already in your local library.
+On supported model versions, **Download All via LM** in the Required Components area queues associated components and bundled files.
 
-**Starting from v0.4.8**, model pages use a dedicated download button for better compatibility. When switching to a specific version by clicking a version button:
+Components such as VAEs and Text Encoders require a compatible LoRA Manager backend and the corresponding Other Models folders to be enabled and configured. See [Model Library](./Model-Library).
 
-- The new **dedicated download button** directly triggers download via **LoRA Manager**
-- The **original download button** remains unchanged for standard browser downloads
+## Creator batch downloads
 
-![Civitai Model Page](./wiki-images/civitai-model-page.png)
+Supported creator pages can queue models in bulk. Category chips and tag include/exclude filters help narrow the selection before adding items to the queue.
 
-### Hide Models Already in Library (Beta)
+## Hide models already in the library
 
-**New in v0.4.8**: A new **Hide models already in library (Beta)** option makes it easier to focus on models you haven't added yet. It can be enabled from Settings, or toggled quickly using **Ctrl + Shift + H** (macOS: **Command + Shift + H**).
+Enable **Hide models already in library (Beta)** in the extension settings, or toggle it with:
 
-### Resources on Image Pages — now shows in-library indicators for image resources plus one-click recipe import
+- Windows/Linux: **Ctrl+Shift+H**
+- macOS: **Command+Shift+H**
 
-- **One-Click Import Civitai Image as Recipe** — Import any Civitai image as a recipe with a single click in the Resources Used panel.
-- **Auto-Queue Missing Assets** — In Settings you can decide if LoRAs or checkpoints referenced by that image should automatically be added to your download queue.
-- **More Accurate Metadata** — Importing directly from the page is faster than copying inside LM and keeps on-site tags and other metadata perfectly aligned.
+## Image resources and Recipes
+
+The Resources Used area on supported image pages shows library status for referenced assets.
+
+The extension can:
+
+- Import the image as a LoRA Manager recipe.
+- Queue missing LoRAs, checkpoints, and supported Other Models referenced by the image.
+- Use page generation data to improve recipe import and re-import when public image metadata is incomplete.
+
+See the [Recipes guide](./Recipes-Feature-Tutorial-–-ComfyUI-LoRA-Manager).
 
 ![Civitai Image Page](./wiki-images/civitai-image-page.jpg)
 
-[![alt](url)](https://github.com/user-attachments/assets/41fd4240-c949-4f83-bde7-8f3124c09494)
+## Workflow downloads
 
----
+Civitai and CivArchive workflow resources can be downloaded into LoRA Manager's Workflow Library from supported model cards, model pages, and image resources.
 
-## Model Download Location & LoRA Manager Settings
+This requires:
 
-To use the **one-click download function**, you must first set:
+- LoRA Manager 1.2.8 or newer, or a compatible newer backend.
+- **Workflow Management** enabled.
+- A configured **Workflow Library Folder**.
 
-- Your **Default LoRAs Root**  
-- Your **Default Checkpoints Root**  
+See [Workflow Library](./Workflow-Library).
 
-These are set within LoRA Manager's settings.
+## Download organization
 
-When everything is configured, downloaded model files will be placed in:  
+The extension sends downloads to LoRA Manager, which applies its own default roots, Download Root Rules, path templates, and filename templates.
 
-`<Default_Models_Root>/<Base_Model_of_the_Model>/<First_Tag_of_the_Model>`
+Configure those rules in LoRA Manager rather than maintaining a separate path-mapping file for the extension. See [Downloading and Organizing Models](./Downloading-and-Organizing-Models).
 
+## Privacy and security
 
-### Update: Default Path Customization (2025-07-21)  
+The extension communicates with:
 
-A new setting to customize the default download path has been added in the nightly version. You can now personalize where models are saved when downloading via the LM Civitai Extension.
+- The Civitai or CivArchive pages you visit and their required services.
+- Your configured LoRA Manager backend, locally or remotely.
+- `https://willmiao.shop` for license validation.
 
-![Default Path Customization](./wiki-images/default-path-customization.png)
+The extension does not include analytics or advertising trackers. Remote-backend access uses browser host permissions so you can approve the hosts the extension may contact.
 
-The previous YAML path mapping file will be deprecated—settings will now be unified in settings.json to simplify configuration.
+Review browser permission prompts carefully, use HTTPS for untrusted networks, and do not expose an unprotected LoRA Manager backend directly to the public internet.
 
----
+## Support
 
-## Backend Port Configuration
-
-If your **ComfyUI** or **LoRA Manager** backend is running on a port **other than the default 8188**, you must configure the backend port in the extension's settings.
-
-After correctly setting and saving the port, you'll see in the extension's header area:  
-- A **Healthy** status with the tooltip:  `Connected to LoRA Manager on port xxxx`
-
-
----
-
-## Advanced Usage
-
-### Connecting to a Remote LoRA Manager
-
-If your LoRA Manager is running on another computer, you can still connect from your browser using port forwarding.
-
-> **Why can't you set a remote IP directly?**
->
-> For privacy and security, the extension only requests access to `http://127.0.0.1/*`. Supporting remote IPs would require much broader permissions, which may be rejected by browser stores and could raise user concerns.
-
-**Solution: Port Forwarding with `socat`**
-
-On your browser computer, run:
-
-`socat TCP-LISTEN:8188,bind=127.0.0.1,fork TCP:REMOTE.IP.ADDRESS.HERE:8188`
-
-- Replace `REMOTE.IP.ADDRESS.HERE` with the IP of the machine running LoRA Manager.
-- Adjust the port if needed.
-
-This lets the extension connect to `127.0.0.1:8188` as usual, with traffic forwarded to your remote server.
-
-_Thanks to user **Temikus** for sharing this solution!_
-
----
-
-## Roadmap
-
-The extension will evolve alongside **LoRA Manager** improvements. Planned features include:
-
-- [x] Support for **additional model types** (e.g., embeddings)
-- [x] One-click **Recipe Import**
-- [x] Display of in-library status for all resources in the **Resources Used** section of the image page
-- [x] One-click **Auto-organize Models**
-- [x] **Hide models already in library (Beta)** - Focus on models you haven't added yet
-
-**Stay tuned — and thank you for your support!**
-
----
+- [LoRA Manager FAQ](./FAQ-(Frequently-Asked-Questions))
+- [Troubleshooting](./Troubleshooting-Tips)
+- [Extension releases](https://github.com/willmiao/lm-civitai-extension-firefox/releases)
+- [中文指南](./Lora-Manager-浏览器插件)

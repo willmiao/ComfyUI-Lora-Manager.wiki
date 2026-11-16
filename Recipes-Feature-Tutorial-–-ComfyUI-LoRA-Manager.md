@@ -48,28 +48,32 @@ You can import LoRA recipes from images on **Civitai** using either an image fil
 
 ---
 
-## Sending Recipe to ComfyUI
+## Sending Recipes to ComfyUI
 
-In the latest version, you can now **send a recipe directly to your ComfyUI workflow**, skipping the manual copy-paste.
+A recipe can send its available LoRAs directly to a compatible ComfyUI node, skipping manual copy-paste.
 
-1. Click the **Send to Workflow** button on a recipe card.
-2. It will populate the **LoRA Loader** node with all LoRAs and weights.
+1. Click **Send to Workflow** on a recipe card.
+2. Choose a compatible target node.
+3. Append or replace the node's LoRA list as needed.
+
+This action applies the recipe's LoRAs and weights. It does not automatically rebuild the entire generation workflow.
 
 ![Send recipe to workflow](./wiki-images/recipe-send-to-workflow.png)
+
+When a recipe includes a saved or imported workflow, use its workflow action to send that workflow to ComfyUI separately.
 
 ---
 
 ## Saving Your Own Recipes
 
-You can also save custom recipes directly from your workflow.
+Right-click a LoRA in a compatible LoRA Manager node and choose:
 
-### 🧩 Method 1: Save from LoRA Loader Node
-
-1. Right-click any LoRA in your **LoRA Loader** node.
-2. Click **Save Recipe**.
-3. Your active LoRA configuration (names + weights) will be saved.
+- **Save Recipe** to save the active LoRA configuration, weights, prompts, and available generation settings.
+- **Save Recipe with Workflow** to also save the current ComfyUI workflow with the recipe.
 
 ![Save recipe](./wiki-images/recipe-save.png)
+
+Recipes imported from supported Civitai images can also retain an embedded source workflow when one is available. Recipe cards show a workflow badge, and the **Has Workflow** filter finds recipes with this attachment.
 
 ---
 

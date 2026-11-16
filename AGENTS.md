@@ -15,6 +15,8 @@ Agents must never attempt to run `npm install`, `pip install`, `pytest`, `make`,
 
 - **File naming**: `Title-Case-With-Dashes.md`. Parentheses are used for disambiguation, e.g. `LoRA-Manager-Civitai-Extension-(Chrome-Extension).md`.
 - **Landing page**: `Home.md` (this is what GitHub wikis use, not `README.md`).
+- **Navigation**: `Home.md` is the full documentation index and `_Sidebar.md` is the shared category navigation. Add new user guides to both when they belong in the main documentation flow.
+- **Content ownership**: Wiki pages are the canonical, complete user guides. The main repository README and in-app Help modal link here instead of maintaining duplicate detailed instructions. Versioned implementation references remain in the main repository's `docs/`.
 - **Flat structure**: All `.md` files live at the repo root. No subdirectories.
 - **Internal linking**: `[Link Text](./Page-Name)` — use the file name without `.md`.
 - **Images**: Wiki images are stored in the `wiki-images/` directory of this repo. Reference them with relative paths: `![alt](./wiki-images/filename.png)`. Images were migrated from the main project repo and are now maintained here.

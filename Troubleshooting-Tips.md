@@ -1,13 +1,42 @@
-Before reporting an issue or diving into the FAQ, please go through these quick checks—they solve most common problems:
+# Troubleshooting
 
-1. ⚠**Avoid using ComfyUI Nightly Builds**⚠  
-   The nightly version of ComfyUI often breaks compatibility with custom nodes, including LoRA Manager.  
-   ✅ *Go to* **ComfyUI Manager settings → Update: ComfyUI Stable Version**.
+## Start with the basic checks
 
-2. **Always Use the Latest Version**  
-   Bugs or issues you're experiencing might have already been fixed in a recent update.  
-   ✅ *Update to the latest version of LoRA Manager, and then reload the LoRA Manager page* to ensure the latest code is loaded properly.
+1. Update LoRA Manager to the latest stable release, or deliberately switch to its nightly channel when testing an unreleased fix.
+2. Restart the server when an update or model-path change requires it.
+3. Hard-refresh the browser with **Ctrl+Shift+R** or **Cmd+Shift+R** so cached frontend files do not mix versions.
+4. Prefer a stable ComfyUI release when diagnosing compatibility problems. LoRA Manager's nightly channel and ComfyUI nightly builds are separate things.
 
-3. **Refresh the Browser Page After Update**  
-   Browsers often cache JavaScript files. If the UI looks broken or features don't work after an update:  
-   ✅ *Click the 🔔 icon in the top-right corner of the LoRA Manager page to check your current version*, then do a hard refresh (Ctrl+Shift+R or Cmd+Shift+R).
+## Files added outside LoRA Manager do not appear
+
+Use **Refresh** on the affected page. To narrow the work, refresh only the affected model root or use the folder's refresh action.
+
+Restarting the server only restores cached data; it does not replace Refresh. Use **Rebuild Cache** only if Refresh does not resolve a suspected cache inconsistency.
+
+## Models disappear when a drive is disconnected
+
+An offline root is not treated as an empty library. Reconnect the drive and refresh its root. Avoid rebuilding caches or deleting entries while the storage location is unavailable.
+
+## Downloads fail
+
+- Confirm that the model URL and selected model type are supported.
+- Check the CivitAI API key and whether the version has early-access or paid restrictions.
+- For gated or private Hugging Face repositories, configure a Hugging Face access token.
+- Review the download item's error and the backend log before retrying.
+- If CivitAI is rate-limiting requests, wait for the cooldown. The browser extension can automatically pause and resume compatible queues.
+
+## Previews or metadata look stale
+
+Use Refresh first for file changes. If a single model's remote metadata is wrong, use its metadata refresh action. If a whole category remains inconsistent, rebuild that category's cache.
+
+For preview files stored in centralized sidecar storage, verify the configured storage path before moving or deleting files manually.
+
+## Collect information for an issue
+
+1. Open **Settings → About** and click **Copy** to copy the LoRA Manager, ComfyUI, frontend, Python, OS, and browser versions.
+2. Capture the exact error, reproduction steps, relevant ComfyUI or standalone backend log entries, and browser-console errors.
+3. Redact API keys, access tokens, cookies, and other secrets.
+4. Search [existing issues](https://github.com/willmiao/ComfyUI-Lora-Manager/issues) before opening a new one.
+5. Use the [bug report template](https://github.com/willmiao/ComfyUI-Lora-Manager/issues/new?template=bug_report.md).
+
+For usage questions, also check the [FAQ](./FAQ-(Frequently-Asked-Questions)) and the relevant guide in the sidebar.
