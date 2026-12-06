@@ -31,6 +31,14 @@ Use Refresh first for file changes. If a single model's remote metadata is wrong
 
 For preview files stored in centralized sidecar storage, verify the configured storage path before moving or deleting files manually.
 
+## LoRA Manager API returns 403 through a reverse proxy
+
+If the page loads but `/api/lm/*` requests return `Forbidden Host header`, add the external hostname to `LORA_MANAGER_ALLOWED_HOSTS` and restart the server. This also applies to direct DNS, LAN, and container hostnames without a reverse proxy.
+
+If the error is `Request origin does not match Host`, configure the proxy to preserve the original `Host` header. For nginx, use `proxy_set_header Host $http_host;` and ensure WebSocket upgrade headers are forwarded.
+
+See [Reverse proxy and DNS hostname access](./Configuration#reverse-proxy-and-dns-hostname-access) for the configuration rules and a complete nginx example.
+
 ## Collect information for an issue
 
 1. Open **Settings → About** and click **Copy** to copy the LoRA Manager, ComfyUI, frontend, Python, OS, and browser versions.

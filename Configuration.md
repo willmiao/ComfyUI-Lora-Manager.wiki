@@ -33,6 +33,29 @@ To give each instance a separate data directory without using Portable Mode, set
 
 The `settings.json.example` file is intentionally minimal. Most optional settings should be changed through the UI rather than added manually.
 
+## Reverse proxy and DNS hostname access
+
+LoRA Manager checks the HTTP `Host` header on its API and progress WebSocket routes. When you access the manager through a reverse proxy, DNS hostname, container service name, or LAN hostname, explicitly allow each hostname with `LORA_MANAGER_ALLOWED_HOSTS`:
+
+```bash
+LORA_MANAGER_ALLOWED_HOSTS="comfy.example.com,comfy.internal"
+```
+
+Set the variable before starting ComfyUI or the standalone server, then restart the server after changing it. The allowlist applies in both modes. Entries are exact hostnames only: do not include a scheme, port, path, or wildcard. Only add hostnames whose DNS you control.
+
+The reverse proxy must preserve the browser's original `Host` header. Otherwise, even an allowed hostname can fail the separate Origin check with `Request origin does not match Host`. For nginx, a basic proxy location is:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8188;
+    proxy_set_header Host $http_host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+```
+
+The `Upgrade` and `Connection` headers support ComfyUI and LoRA Manager WebSockets. Direct IP and loopback access continue to work without this variable; leaving it unset preserves the default host-validation behavior.
+
 ## Specialized guides
 
 - [Model roots and library behavior](./Model-Library)
