@@ -27,7 +27,11 @@ LoRA Manager's nightly channel contains changes that have not yet reached a stab
 2. Find **LoRA Manager** and click its version number.
 3. Select **Nightly**.
 
-You can switch back to the stable channel through the same interface. After changing channels, restart as requested and hard-refresh the LoRA Manager page.
+You can switch back to the stable channel through the same interface.
+
+Alternatively, open LoRA Manager's **Notifications → Updates**, select **Nightly**, and click **Update Now** to use its built-in updater.
+
+Whichever method you use, restart as requested and hard-refresh the LoRA Manager page.
 
 ## Why does a CivitAI download report an invalid or missing API key, or an early-access restriction?
 

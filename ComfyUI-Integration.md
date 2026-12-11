@@ -32,6 +32,14 @@ You can control available targets in three places:
 
 Direct canvas integration is unavailable in standalone-only mode; copied syntax and **Copy Workflow** remain available where supported.
 
+## Send images to ComfyUI
+
+A model example image or recipe preview can be sent directly to a built-in `Load Image`, `Load Image (Mask)`, or compatible custom image-input node. Use the paper-plane **Send image to workflow** action in the example gallery, media viewer, or recipe context menu.
+
+To choose a persistent destination, right-click a target node and select **Mark as → Send Image Target**. Otherwise LoRA Manager detects compatible targets and asks when several are available. Remote images are downloaded into ComfyUI's input directory before the node widget is updated.
+
+Video previews cannot be sent through this action, and it is unavailable in standalone-only mode.
+
 ## Trigger words and node labels
 
 LoRA nodes can show and toggle trigger words associated with the selected models. Autocomplete marks LoRAs already present on a node as **Added** or **Off**; selecting an Off entry enables it in place.
@@ -40,9 +48,25 @@ ComfyUI's **Node LoRA Label** setting controls whether LoRA rows use file names 
 
 Node-specific settings are in ComfyUI's own Settings dialog. LoRA Manager's **Settings → ComfyUI Nodes → Open ComfyUI Settings** provides a direct entry in plugin mode.
 
+## Strength curves and block weights
+
+In LoRA Loader and Lora Stacker, a row's LoRA info card can define a **Strength curve**. The curve changes that row's model strength over sampling progress while its CLIP strength remains fixed. Curves are saved in the workflow row only; they are not written into `<lora:...>` text, standard recipes, image metadata, or the model's library metadata.
+
+The info card also provides **Block weights** for supported SD/SDXL U-Net and FLUX LoRA layouts. These values multiply the row's model and CLIP strengths for individual blocks or block groups; unspecified blocks use `1.00`, and `BASE` covers text encoders and other weights. Active block weights are represented by an `LBW=...` suffix in LoRA text, so unlike curves they can travel with copied LoRA syntax.
+
+## Promoted widgets on subgraph nodes
+
+When a supported widget input is promoted onto a subgraph node, its LoRA Manager editor remains available on the host node and stays synchronized with the inner node. This covers LoRA lists, trigger-word toggles, Text/Prompt inputs, Pool, Randomizer, and Cycler widgets. Values, activation state, and curve controls continue to work when editing from the outer graph.
+
+Display-only metadata and LoRA-info widgets are not promoted as editable controls.
+
 ## Checkpoint and diffusion-model loaders
 
 `Checkpoint Loader (LoraManager)` and `Unet Loader (LoraManager)` integrate library model selection with ComfyUI. Their model controls also support random selection per queue run, optionally limited by base model.
+
+`Model Sampling Preset (LoraManager)` accepts a `MODEL` input and outputs steps, CFG, sampler, and scheduler for a sampler node. **Recommended** and **Custom** resolve the preset again from the actual model at execution, including when another node selects the model dynamically. **Manual** uses the current widget values without reading or writing presets.
+
+If the model is not indexed or the selected preset is unavailable, the node uses its widget values and reports the fallback in the node status. Recommended values and custom overrides are edited from the model's details in LoRA Manager; see [Model Library](./Model-Library).
 
 ## Save and restore generation metadata
 
@@ -55,7 +79,9 @@ Save Image can include referenced embeddings in supported saved metadata and wri
 
 ## Prompt tools
 
-`Text (LoraManager)` and `Prompt (LoraManager)` support tag autocomplete, prompt commands, and [wildcards](./Wildcards). Wildcard files are stored in LoRA Manager's settings directory rather than inside a model library.
+`Text (LoraManager)` and `Prompt (LoraManager)` support tag autocomplete, prompt commands, and [wildcards](./Wildcards). Manual wildcard files are stored in LoRA Manager's settings directory, while managed wildcard packs use their own library and activation settings.
+
+A line whose first non-whitespace characters are `//` is treated as a comment and removed before prompt processing. This is useful for notes and section headings. An inline `//`, such as the one in a URL, remains ordinary prompt text.
 
 ## Hooks and advanced LoRA workflows
 

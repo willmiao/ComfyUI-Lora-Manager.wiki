@@ -18,15 +18,15 @@ A **Recipe** is a combination of LoRAs with their specific weight settings, alon
 
 ## Importing Recipes from Civitai
 
-You can import LoRA recipes from images on **Civitai** using either an image file or a URL.
+You can import LoRA recipes from **Civitai** using an image or video file, or a media URL. Images can provide generation metadata; supported MP4/WebM videos can also supply an embedded ComfyUI workflow.
 
-### 🔗 Method 1: Import via Image URL
+### 🔗 Method 1: Import via Image or Video URL
 
-1. Go to Civitai and copy the URL of an image with metadata.
+1. Go to Civitai and copy the URL of an image or video with metadata.
 2. Open the **Recipes** tab in LoRA Manager.
 3. Click **Import** > **Input URL**.
 4. Paste the URL and click **Fetch Image**.
-5. LoRA Manager will analyze the image and show you all the LoRAs used.
+5. LoRA Manager will analyze the media and show you the LoRAs and generation settings it can recover.
 
 ![Import recipe via URL](./wiki-images/import-recipe-url.png)
 
@@ -38,11 +38,13 @@ You can import LoRA recipes from images on **Civitai** using either an image fil
 
 ---
 
-### 🖼️ Method 2: Import via Image File
+### 🖼️ Method 2: Import via Image or Video File
 
-1. Download a Civitai image (with embedded metadata) to your PC.
-2. In the **Recipes** tab, click **Import** and select the image.
-3. LoRA Manager will extract the metadata and display all LoRAs and settings used.
+1. Download a Civitai image or MP4/WebM video to your PC.
+2. In the **Recipes** tab, click **Import** and select the media file.
+3. LoRA Manager will extract the available metadata and display the LoRAs and settings it can recover.
+
+For videos, LoRA Manager can recover a ComfyUI workflow from the video container or CivitAI's `meta.comfy` data. A video without generation metadata can still provide its workflow, but its recipe may contain fewer prompts or generation parameters. When a workflow is found, the recipe's workflow action can send it to ComfyUI.
 
 ![Recipe details](./wiki-images/recipe-detail.png)
 
@@ -73,7 +75,7 @@ Right-click a LoRA in a compatible LoRA Manager node and choose:
 
 ![Save recipe](./wiki-images/recipe-save.png)
 
-Recipes imported from supported Civitai images can also retain an embedded source workflow when one is available. Recipe cards show a workflow badge, and the **Has Workflow** filter finds recipes with this attachment.
+Recipes imported from supported images and MP4/WebM videos can retain an embedded source workflow when one is available. Recipe cards show a workflow badge, and the **Has Workflow** filter finds recipes with this attachment.
 
 ---
 
@@ -106,6 +108,15 @@ Recipes imported from supported Civitai images can also retain an embedded sourc
 - Click **View All in Recipes** to see where it's used.
 
 ![Recipes tab of a lora](./wiki-images/lora-recipes-tab.png)
+
+---
+
+## Batch Import, Re-import, Copy, and Share
+
+- **Batch Import** accepts image URLs or local file paths, one per line, or a directory of images. Directory imports can include subdirectories, apply common tags, and skip images without LoRA metadata.
+- **Re-import from Source** refreshes a recipe from its recorded source URL when available. For supported legacy video recipes, this can also recover a workflow that an earlier import did not store.
+- **Copy Recipe Syntax** copies the recipe's available LoRA entries and strengths. The copy action beside an individual LoRA in the recipe details copies only that entry.
+- **Share Recipe** downloads the recipe's media file. Image recipes saved with native recipe metadata can be imported by another LoRA Manager installation.
 
 ---
 

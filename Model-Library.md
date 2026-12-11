@@ -33,6 +33,8 @@ The library provides:
 
 Trigger-word search is optional in the LoRAs page's search options. Model name, file name, and trigger-word search are separate choices, so enable the fields you actually need.
 
+The **License** filter can narrow results by individual CivitAI permissions: no credit required, selling generated content, selling the model itself or merged versions, offering generation services, creating merges, and allowing merges to use different permissions. Available results depend on the license metadata supplied for each model.
+
 ## Metadata and previews
 
 Open a model to view or edit its metadata, notes, usage tips, trigger words, tags, and preview. Metadata can be fetched from supported sources or edited locally.
@@ -42,6 +44,12 @@ LoRA Manager stores its own metadata in `.metadata.json` sidecars. By default, s
 Changing the storage mode does not move existing sidecars automatically. Use **Migrate Sidecars Now** to move existing files between the two layouts.
 
 `.civitai.info` files belong to third-party tools, not LoRA Manager. LoRA Manager only reads them in supported migration or metadata-recovery cases and does not manage them as its own sidecars.
+
+## Sampling presets
+
+Checkpoint and diffusion-model details include a **Sampling Preset** section for steps, CFG, sampler, and scheduler. **Recommended** values are inferred from available example-image generation metadata. **Custom** stores per-model overrides, and individual fields can be restored to their inferred values.
+
+Use **Send Preset to Workflow** to apply the current values to compatible ComfyUI sampler nodes. The `Model Sampling Preset (LoraManager)` node can instead resolve Recommended or Custom values from the actual model at execution; Manual mode uses its current widget values. See [ComfyUI Integration](./ComfyUI-Integration).
 
 ## Refresh, offline drives, and cache rebuilding
 
